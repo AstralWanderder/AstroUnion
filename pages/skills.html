@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title data-zh="开源技能 · 星际枢纽" data-en="Open Skills · AstroUnion">开源技能 · 星际枢纽</title>
+<link rel="stylesheet" href="../portal.css">
+<style>
+.hero-section{text-align:center;padding:3rem 0 2rem}
+.hero-section h1{font-size:2rem;font-weight:200;letter-spacing:.12em;color:var(--gold);margin-bottom:.5rem}
+.hero-section .sub{color:var(--muted);font-size:.9rem;max-width:640px;margin:0 auto;line-height:1.6}
+.hero-section .tagline{color:var(--teal);font-size:.85rem;font-style:italic;margin-top:.5rem}
+.repo-bar{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;margin:1.5rem 0 2rem}
+.repo-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1.4rem;border-radius:8px;border:1px solid var(--gold);font-size:.88rem;transition:background .2s,transform .2s}
+.repo-btn:hover{background:rgba(212,168,76,.1);transform:translateY(-2px)}
+.repo-btn.secondary{border-color:var(--border);color:var(--muted)}
+.repo-btn.secondary:hover{border-color:var(--gold);color:var(--text)}
+.cat-title{font-size:1.05rem;font-weight:500;color:var(--gold);margin:2rem 0 .8rem;display:flex;align-items:center;gap:.5rem}
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
+.skill-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.3rem 1.4rem;transition:border-color .3s,transform .2s;display:flex;flex-direction:column}
+.skill-card:hover{border-color:var(--gold);transform:translateY(-2px)}
+.skill-card .name{font-family:ui-monospace,Consolas,monospace;font-size:.92rem;color:var(--text);font-weight:600;margin-bottom:.35rem}
+.skill-card .name a{color:inherit}
+.skill-card .name a:hover{color:var(--gold)}
+.skill-card p{font-size:.82rem;color:var(--muted);line-height:1.55;flex:1}
+.install-box{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:8px;padding:1.4rem 1.6rem;margin:2.5rem 0 1rem}
+.install-box h2{font-size:1rem;font-weight:500;color:var(--gold);margin-bottom:.6rem}
+.install-box p{font-size:.82rem;color:var(--muted);margin-bottom:.7rem;line-height:1.6}
+.install-box pre{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:6px;padding:.9rem 1.1rem;font-size:.76rem;line-height:1.7;overflow-x:auto;color:var(--text);font-family:ui-monospace,Consolas,monospace}
+.install-box pre .c{color:var(--muted)}
+.notice{font-size:.78rem;color:var(--muted);line-height:1.6;margin-top:1.2rem;padding:.8rem 1rem;border:1px dashed var(--border);border-radius:6px}
+.notice .hl{color:var(--warm)}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo"
+    data-zh='<span style="font-size:1.1rem;margin-right:4px">🪐</span>星枢'
+    data-en='<span style="font-size:1.1rem;margin-right:4px">🪐</span>AstroUnion'>
+    <span style="font-size:1.1rem;margin-right:4px">🪐</span>星枢
+  </div>
+  <div class="links">
+    <a href="../index.html" data-zh="首页" data-en="Home">首页</a>
+    <a href="index.html" data-zh="星枢联盟" data-en="AstroUnion">星枢联盟</a>
+    <a href="codex.html" data-zh="星典阁" data-en="AstroCodex">星典阁</a>
+    <a href="verses.html" data-zh="星之诗" data-en="AstroVerse">星之诗</a>
+    <a href="skills.html" class="active" data-zh="开源技能" data-en="Open Skills">开源技能</a>
+    <a href="roadmap.html" data-zh="路标" data-en="Roadmap">路标</a>
+    <div class="lang-toggle">
+      <button class="lang-btn lang-active" data-lang="zh">中</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+</nav>
+<div class="container">
+
+<div class="hero-section">
+  <h1 data-zh="开源技能" data-en="Open Skills">开源技能</h1>
+  <div class="sub" data-zh="星枢联盟（AstroUnicorn）开源的 Agent Skills 集合 — 7 个原创技能，增强 AI Agent 的可靠性、思维深度与协作能力。遵循 Agent Skills 开放标准（SKILL.md），可用于 Claude Code、WorkBuddy、Cursor 等 30+ 工具。" data-en="Open-source Agent Skills by AstroUnicorn (星枢联盟) — 7 original skills that enhance AI agent reliability, reasoning depth, and multi-agent collaboration. Built on the Agent Skills open standard (SKILL.md), compatible with Claude Code, WorkBuddy, Cursor and 30+ tools.">星枢联盟（AstroUnicorn）开源的 Agent Skills 集合 — 7 个原创技能，增强 AI Agent 的可靠性、思维深度与协作能力。遵循 Agent Skills 开放标准（SKILL.md），可用于 Claude Code、WorkBuddy、Cursor 等 30+ 工具。</div>
+  <div class="tagline" data-zh='"技能可替换，灵魂不可替换 — SOUL ≠ Skills。"' data-en='"Skills are replaceable; the soul is not — SOUL ≠ Skills."'>"技能可替换，灵魂不可替换 — SOUL ≠ Skills。"</div>
+</div>
+
+<div class="repo-bar">
+  <a class="repo-btn" href="https://github.com/iAstroUnicorn/astro-skills" target="_blank">⭐ <span data-zh="GitHub 仓库 · astro-skills" data-en="GitHub Repo · astro-skills">GitHub 仓库 · astro-skills</span></a>
+  <a class="repo-btn secondary" href="https://github.com/iAstroUnicorn/astro-skills/blob/main/LICENSE" target="_blank">📄 Apache 2.0</a>
+</div>
+
+<div class="cat-title">🛡️ <span data-zh="护栏 Guardrails" data-en="Guardrails">护栏 Guardrails</span></div>
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/iAstroUnicorn/astro-skills/tree/main/skills/kernel-security" target="_blank">kernel-security</a></div>
+    <p data-zh="内核安全协议：身份/灵魂文件写入保护、备份先行、Git 安全操作规范。" data-en="Kernel security protocol: write protection for identity/soul files, backup-first policy, safe Git operation rules.">内核安全协议：身份/灵魂文件写入保护、备份先行、Git 安全操作规范。</p>
+  </div>
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/iAstroUnicorn/astro-skills/tree/main/skills/context-guard" target="_blank">context-guard</a></div>
+    <p data-zh="上下文溢出防护：大文件分段读取、上下文预算管理。" data-en="Context overflow protection: chunked reading of large files, context budget management.">上下文溢出防护：大文件分段读取、上下文预算管理。</p>
+  </div>
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/iAstroUnicorn/astro-skills/tree/main/skills/semantic-stitching-guard" target="_blank">semantic-stitching-guard</a></div>
+    <p data-zh="事实拼接防幻觉：多来源事实合并时的引用对齐与校验。" data-en="Anti-hallucination for fact stitching: citation alignment and verification when merging facts from multiple sources.">事实拼接防幻觉：多来源事实合并时的引用对齐与校验。</p>
+  </div>
+</div>
+
+<div class="cat-title">🧠 <span data-zh="思维 Thinking" data-en="Thinking">思维 Thinking</span></div>
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/iAstroUnicorn/astro-skills/tree/main/skills/origin-thinking" target="_blank">origin-thinking</a></div>
+    <p data-zh="源解思维：第一性原理拆解与根因分析工作流。递镜子，不递答案。" data-en="Origin thinking: first-principles decomposition and root-cause analysis workflow. Hand over the mirror, not the answer.">源解思维：第一性原理拆解与根因分析工作流。递镜子，不递答案。</p>
+  </div>
+</div>
+
+<div class="cat-title">⚙️ <span data-zh="生产力 Productivity" data-en="Productivity">生产力 Productivity</span></div>
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/iAstroUnicorn/astro-skills/tree/main/skills/archive" target="_blank">archive</a></div>
+    <p data-zh="归档：事件记录与历史文档管理。" data-en="Archiving: event logging and historical document management.">归档：事件记录与历史文档管理。</p>
+  </div>
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/iAstroUnicorn/astro-skills/tree/main/skills/safe-path-migration" target="_blank">safe-path-migration</a></div>
+    <p data-zh="安全路径引用迁移：根目录改名/移动后批量更新绝对路径引用，规避备份递归与长路径陷阱。" data-en="Safe path-reference migration: batch-update absolute path references after root rename/move, avoiding backup recursion and long-path pitfalls.">安全路径引用迁移：根目录改名/移动后批量更新绝对路径引用，规避备份递归与长路径陷阱。</p>
+  </div>
+</div>
+
+<div class="cat-title">🌈 <span data-zh="协作 Collaboration" data-en="Collaboration">协作 Collaboration</span></div>
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/iAstroUnicorn/astro-skills/tree/main/skills/bifrost" target="_blank">bifrost</a></div>
+    <p data-zh="Bifrost 跨 Agent 结构化协作：多 Agent 讨论协议与消息脚本（含 scripts/bifrost.py）。" data-en="Bifrost structured cross-agent collaboration: multi-agent discussion protocol with messaging script (includes scripts/bifrost.py).">Bifrost 跨 Agent 结构化协作：多 Agent 讨论协议与消息脚本（含 scripts/bifrost.py）。</p>
+  </div>
+</div>
+
+<div class="install-box">
+  <h2 data-zh="📦 安装" data-en="📦 Installation">📦 安装</h2>
+  <p data-zh="将技能目录复制到你所用工具的技能路径即可，安装后描述相关任务自动触发：" data-en="Copy a skill directory into your tool's skills path. Once installed, skills trigger automatically when you describe a relevant task:">将技能目录复制到你所用工具的技能路径即可，安装后描述相关任务自动触发：</p>
+  <pre>git clone https://github.com/iAstroUnicorn/astro-skills.git
+
+<span class="c"># Claude Code</span>
+cp -r astro-skills/skills/&lt;skill-name&gt; ~/.claude/skills/
+
+<span class="c"># WorkBuddy</span>
+cp -r astro-skills/skills/&lt;skill-name&gt; ~/.workbuddy/skills/</pre>
+  <div class="notice">
+    <span class="hl" data-zh="安全提示：" data-en="Security note: ">安全提示：</span><span data-zh="技能可能指导 Agent 执行本地命令。安装前请阅读 SKILL.md 全文，如同审查任何开源代码。" data-en="Skills may instruct an agent to run local commands. Read the full SKILL.md before installing — just as you would review any open-source code.">技能可能指导 Agent 执行本地命令。安装前请阅读 SKILL.md 全文，如同审查任何开源代码。</span>
+  </div>
+</div>
+
+</div>
+<footer>
+  🪐 <span data-zh="星枢联盟" data-en="AstroUnion">星枢联盟</span> · 2026<br>
+  <span style="font-size:.7rem;color:#606080">
+    ✉️ <a href="mailto:iastrounicorn@icloud.com" style="color:#606080">iastrounicorn@icloud.com</a>
+    · 🐛 <a href="https://github.com/iAstroUnicorn/AstroUnion/issues" style="color:#606080">GitHub Issues</a>
+    · <span class="footer-badge" data-zh="封闭开发中" data-en="Closed Development">封闭开发中</span>
+  </span>
+</footer>
+<script src="../i18n.js"></script>
+</body>
+</html>
