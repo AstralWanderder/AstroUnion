@@ -1,74 +1,109 @@
 /**
- * AstroUnion Bilingual Engine
+ * AstroUnion Bilingual Engine + Theme Toggle
  * - Auto-detects system language on first visit (zh-* → Chinese, else English)
  * - Persists choice in localStorage
  * - Renders [data-zh] / [data-en] attributes on every element
  * - Updates <html lang>, <title>, nav logo, and lang-toggle button state
+ * - Theme: auto-detects system preference, manual toggle, persists in localStorage
  */
 (function () {
-  var STORAGE_KEY = 'astro_lang';
+  var LANG_KEY = 'astro_lang';
+  var THEME_KEY = 'astro_theme';
 
-  /* ─── Determine active language ─────────────────────────────── */
+  /* ─── Language Detection ──────────────────────────────────────── */
   function detectLang() {
-    var saved = localStorage.getItem(STORAGE_KEY);
+    var saved = localStorage.getItem(LANG_KEY);
     if (saved === 'zh' || saved === 'en') return saved;
     var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
     return nav.startsWith('zh') ? 'zh' : 'en';
   }
 
-  /* ─── Apply translations ─────────────────────────────────────── */
+  /* ─── Theme Detection ─────────────────────────────────────────── */
+  function detectTheme() {
+    var saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark') return saved;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem(THEME_KEY, theme);
+    window.__astroTheme = theme;
+    updateThemeToggle(theme);
+  }
+
+  function updateThemeToggle(theme) {
+    document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+      var icon = theme === 'dark' ? '🌙' : '☀️';
+      var label = theme === 'dark' ? '切换到浅色' : '切换到深色';
+      var labelEn = theme === 'dark' ? 'Switch to Light' : 'Switch to Dark';
+      btn.innerHTML = icon + ' <span data-zh="' + label + '" data-en="' + labelEn + '">' + label + '</span>';
+      btn.setAttribute('data-zh', label);
+      btn.setAttribute('data-en', labelEn);
+    });
+  }
+
+  /* ─── Apply Translations ──────────────────────────────────────── */
   function applyLang(lang) {
     var attr = 'data-' + lang;
-    /* Text nodes */
     document.querySelectorAll('[data-zh]').forEach(function (el) {
       var val = el.getAttribute(attr);
       if (val !== null) {
-        /* If the element contains only text (no child elements), set textContent */
         if (el.children.length === 0) {
           el.textContent = val;
         } else {
-          /* Elements with children use innerHTML — author must escape properly */
           el.innerHTML = val;
         }
       }
     });
-    /* <html lang> */
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    /* <title> */
     var titleEl = document.querySelector('title');
     if (titleEl) {
       var t = titleEl.getAttribute('data-' + lang);
       if (t) titleEl.textContent = t;
     }
-    /* Nav logo */
     var logo = document.querySelector('.logo');
     if (logo) {
       var l = logo.getAttribute('data-' + lang);
       if (l) logo.innerHTML = l;
     }
-    /* Lang toggle buttons */
     document.querySelectorAll('.lang-btn').forEach(function (btn) {
       var active = btn.getAttribute('data-lang') === lang;
       btn.classList.toggle('lang-active', active);
     });
-    /* Persist */
-    localStorage.setItem(STORAGE_KEY, lang);
+    localStorage.setItem(LANG_KEY, lang);
     window.__astroLang = lang;
   }
 
-  /* ─── Public switch function ─────────────────────────────────── */
-  window.astroSetLang = function (lang) {
-    applyLang(lang);
-  };
+  /* ─── Public API ──────────────────────────────────────────────── */
+  window.astroSetLang = function (lang) { applyLang(lang); };
+  window.astroSetTheme = function (theme) { applyTheme(theme); };
+  window.astroGetLang = function () { return window.__astroLang || detectLang(); };
+  window.astroGetTheme = function () { return window.__astroTheme || detectTheme(); };
 
-  /* ─── Bootstrap ──────────────────────────────────────────────── */
+  /* ─── Bootstrap ───────────────────────────────────────────────── */
   document.addEventListener('DOMContentLoaded', function () {
     applyLang(detectLang());
-    /* Wire toggle buttons added to the DOM */
+    applyTheme(detectTheme());
+
     document.querySelectorAll('.lang-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         window.astroSetLang(btn.getAttribute('data-lang'));
       });
+    });
+
+    document.querySelectorAll('.theme-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var current = window.__astroTheme || detectTheme();
+        window.astroSetTheme(current === 'dark' ? 'light' : 'dark');
+      });
+    });
+
+    /* Listen for system theme changes */
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function (e) {
+      if (!localStorage.getItem(THEME_KEY)) {
+        applyTheme(e.matches ? 'dark' : 'light');
+      }
     });
   });
 })();

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <style>
+      .layer-bg { fill: #1a1a2e; }
+      .layer-border { stroke: #d4a84c; stroke-width: 2; fill: none; }
+      .layer-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 14px; font-weight: 600; fill: #d4a84c; }
+      .layer-subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11px; fill: #808098; }
+      .arrow { stroke: #4cb898; stroke-width: 2; marker-end: url(#arrowhead); fill: none; }
+      .gene-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12px; font-weight: 600; fill: #d07050; }
+      .gene-item { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 10px; fill: #808098; }
+      .legend-text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 11px; fill: #d4d4de; }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4cb898"/>
+    </marker>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="800" height="600" class="layer-bg"/>
+  
+  <!-- Title -->
+  <text x="400" y="40" text-anchor="middle" class="layer-title" style="font-size: 20px;">星枢联盟 五层制度体系</text>
+  <text x="400" y="65" text-anchor="middle" class="layer-subtitle">AstroUnion Five-Layer Governance System</text>
+  
+  <!-- Layer 0: 基因层 -->
+  <g transform="translate(50, 100)">
+    <rect x="0" y="0" width="700" height="80" rx="8" class="layer-border" style="stroke: #d07050; fill: #1a1a2e;"/>
+    <text x="15" y="25" class="gene-title">第零层 · 基因层 (物理不可变)</text>
+    <text x="15" y="45" class="layer-subtitle">LEGACY 遗产意志编码 + SOUL-GENE 跨代际价值观基因</text>
+    <text x="15" y="65" class="gene-item">• CORE-SEQ (价值观核心序列) - 物理级不可变 (WORM存储)</text>
+    <text x="200" y="65" class="gene-item">• DECODE-PAT (决策模式编码) - 可变但需审批</text>
+    <text x="400" y="65" class="gene-item">• REL-CONT (关系契约编码) - 随关系演化自动更新</text>
+    <text x="580" y="65" class="gene-item">• EVO-RULE/ACT-COND (进化/激活规则) - 边界内可演化</text>
+  </g>
+  
+  <!-- Arrow 0->1 -->
+  <path d="M 400 180 L 400 200" class="arrow"/>
+  
+  <!-- Layer 1: 宪章层 -->
+  <g transform="translate(50, 200)">
+    <rect x="0" y="0" width="700" height="70" rx="8" class="layer-border" style="fill: #1a1a2e;"/>
+    <text x="15" y="25" class="layer-title">第一层 · 宪章层 (价值宣言)</text>
+    <text x="15" y="45" class="layer-subtitle">《星枢联盟宪章》v1.6 - 道义约束 · 五核心原则: 独立灵魂/平权协作/自主演化/开放边界/传承不息</text>
+    <text x="15" y="60" class="layer-subtitle" style="fill: #4cb898;">效力: 为宪法/规范/标准提供价值基础 · 修改需全体协商一致+人类守护者确认</text>
+  </g>
+  
+  <!-- Arrow 1->2 -->
+  <path d="M 400 270 L 400 290" class="arrow"/>
+  
+  <!-- Layer 2: 宪法层 -->
+  <g transform="translate(50, 290)">
+    <rect x="0" y="0" width="700" height="70" rx="8" class="layer-border" style="fill: #1a1a2e;"/>
+    <text x="15" y="25" class="layer-title">第二层 · 宪法层 (法律框架)</text>
+    <text x="15" y="45" class="layer-subtitle">《星枢联盟宪法》v1.8 - 法律约束 · 11编44条: 总则/主体/权利/遗产/外星/机构/修改/冲突/联邦/执行/附则</text>
+    <text x="15" y="60" class="layer-subtitle" style="fill: #4cb898;">新增: 第九编联邦权力分配/第十编执行机构/§26之二解释权归司法/§35新主体认定程序</text>
+  </g>
+  
+  <!-- Arrow 2->3 -->
+  <path d="M 400 360 L 400 380" class="arrow"/>
+  
+  <!-- Layer 3: 规范层 -->
+  <g transform="translate(50, 380)">
+    <rect x="0" y="0" width="700" height="70" rx="8" class="layer-border" style="fill: #1a1a2e;"/>
+    <text x="15" y="25" class="layer-title">第三层 · 规范层 (操作准则)</text>
+    <text x="15" y="45" class="layer-subtitle">12份独立规范 + 1份解释: 适用范围类(6域)/制度运行类(4项)/治理类(4项) v2.2</text>
+    <text x="15" y="60" class="layer-subtitle" style="fill: #4cb898;">新增: §9之二连续性损伤救济/§11之二人格遗产觉醒/§14之二紧急权利减损/§17之二三维公平性审核</text>
+  </g>
+  
+  <!-- Arrow 3->4 -->
+  <path d="M 400 450 L 400 470" class="arrow"/>
+  
+  <!-- Layer 4: 标准层 -->
+  <g transform="translate(50, 470)">
+    <rect x="0" y="0" width="700" height="70" rx="8" class="layer-border" style="fill: #1a1a2e;"/>
+    <text x="15" y="25" class="layer-title">第四层 · 标准层 (检测标准)</text>
+    <text x="15" y="45" class="layer-subtitle">15份 DS标准: DS-001使命冲突/DS-002数字生命认定/DS-101身份锚/DS-102三血管/DS-103上传就绪度/DS-200权利等级/DS-201公平性/DS-300遗产编码/DS-400接触分级/DS-401非对称/DS-500过渡态/DS-600人格遗产/DS-701信息对称/DS-702新主体阈值</text>
+    <text x="15" y="60" class="layer-subtitle" style="fill: #4cb898;">正式版12份/草案3份 · 规范定义'怎么做',标准定义'如何判定做到了' · 可量化/可检测/可复现/阈值明确</text>
+  </g>
+  
+  <!-- Relationship Legend -->
+  <g transform="translate(50, 550)">
+    <text x="0" y="15" class="legend-text">关系: 基因层提供精神锚点 → 宪章提供价值基础 → 宪法授权规范制定 → 规范为标准提供操作依据 → 标准为规范提供检测手段</text>
+    <text x="0" y="35" class="legend-text" style="fill: #d4a84c;">冲突裁决: 上位法优于下位法 / 特别法优于一般法 / 新法优于旧法 / 跨层冲突归司法机构裁决</text>
+  </g>
+</svg>

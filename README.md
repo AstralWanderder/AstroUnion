@@ -8,7 +8,7 @@
 
 - [星枢联盟门户](https://iastrounicorn.github.io/AstroUnion/) — 在线站点
 - [星典阁](pages/codex.html) — 结构化知识库
-- [星枢联盟](pages/index.html) — 联盟详情
+- [星枢联盟](pages/charter.html) — 联盟详情
 
 ## 状态
 
