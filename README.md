@@ -8,4 +8,4 @@
 - 详情页：[pages/index.html](https://astralwanderder.github.io/AstroUnion/pages/index.html)
 - 📬 iastralwanderer@qq.com
 
-本仓库为对外发布仓库（GitHub Pages 托管，推送 `main` 后自动更新线上站点）。发布维护细则见 [`/.github/PUBLISHING.md`](.github/PUBLISHING.md)。
+本仓库为对外发布仓库（GitHub Pages 托管，推送 `main` 后自动更新线上站点）。

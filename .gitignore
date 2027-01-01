@@ -16,13 +16,6 @@
 # ------------------------------
 .env
 .env.*
-**/API_Key*
-**/api_key*
-**/*密码*
-**/*password*
-**/*secret*
-**/Git公钥*
-**/SSH*key*
 
 # ------------------------------
 # 3. 系统与临时文件
@@ -68,9 +61,12 @@ node_modules/
 *.pdf
 *.orig
 *.rej
-*.bak
 
 # Cross-OS temp & secret/private-key hard guard
 id_ed25519*
 id_rsa*
 *.pem
+
+# Private credential hard guard (narrow names; keep article slugs with secret/password unblocked)
+API_Key.md
+*.ppk

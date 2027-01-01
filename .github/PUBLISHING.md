@@ -25,7 +25,7 @@
 
 SVG 说明：`assets/` 下 3 个 SVG（`five-domains.svg`、`five-layers.svg`、`hybrid-spectrum.svg`）当前刻意保留作后续页面嵌入的正本，暂未在 HTML 引用属**预期状态**，清理未引用资源时不要误删；`pages/` 下旧的 3 个重复副本已删除，不要恢复。
 
-**仓库卫生与清理闭环**：收工前跑 `git status --ignored --short` 确保本地无未跟踪或忽略的残留（如 `__pycache__`、`.pyc`、临时包）；废弃页面/重复文件直接 `git rm` 不建备份目录；删文件或改路径后全仓搜索文件名，同步清理 `README.md` 与本手册中的失效引用。
+**仓库卫生与清理闭环**：收工前跑 `git status --ignored --short` 确保本地无未跟踪或忽略的残留（如 `__pycache__`、`.pyc`、临时包）；`.gitignore` 凭据规则只用精确文件名（`API_Key.md`、`id_ed25519*`、`*.pem`、`.env` 等），不要用 `*password*`/`*secret*` 等宽子串通配（会静默忽略同名关键词文章）；废弃页面/重复文件直接 `git rm` 不建备份目录；删文件或改路径后全仓搜索文件名，同步清理 `README.md` 与本手册中的失效引用。
 
 ## 三、页面与视觉统一规范
 
@@ -46,7 +46,7 @@ SVG 说明：`assets/` 下 3 个 SVG（`five-domains.svg`、`five-layers.svg`、
    - `rel-YYYYMMDD-N` 附注标签在阶段性稳定点打并 `git push origin refs/tags/rel-YYYYMMDD-N`；
    - **GitHub Release 只给重要基线或作者点名节点建**（如首个基线 `rel-20270102-1`），日常小改不逐次建 Release。
 5. 改 `deploy-portal.yml` 注意：修改或新增 `.github/workflows/` 文件要求 token 带 `workflow` scope（当前 `gh` token 无此权限，API 会返回 404），非必要不要改 workflow 文件；如确需改，先向作者说明需补授权。
-6. 极端网络兜底（仅当 SSH 22 端口也不通时才用）：用 Git Data API（`POST git/blobs` → `POST git/trees` 带 `base_tree` → `POST git/commits` → `PATCH git/refs/heads/main` 且 `force:false`）在确认本地 HEAD 父提交等于远端 `main` 后推送普通提交（不传 `force`，不碰 workflow 文件），再用本地重建相同 commit 对象 `git update-ref` 同步 `refs/heads/main` 和 `refs/remotes/origin/main`（注意 GitHub API 日期时区归一与尾换行差异会导致 commit SHA 不一致，需按 `cat-file` 原始字节对齐后再同步 ref）。
+6. **极端网络兜底（仅当 SSH 22 端口也不通、Git Data API 走 HTTPS `api.github.com` 仍通时才用）**：先用 `gh api repos/AstralWanderder/AstroUnion/commits/main --jq .sha` 确认远端 `main` SHA 等于本地 HEAD 的父提交（纯快进，不符即停），再用 Git Data API（`POST git/blobs` → `POST git/trees` 带 `base_tree` → `POST git/commits` → `PATCH git/refs/heads/main` 且 `force:false`）推送普通提交（不碰 `.github/workflows/`）。**同步本地 ref 前必须先核对 SHA**：GitHub API 日期会转 UTC 时区、尾换行也可能差异，直接用普通参数重建 commit 会得到不同 SHA。必须取本地原始字节与远端对象对齐，用 `git hash-object -t commit` 或 `hash-object -w` 重算的 commit SHA 与 GitHub API 返回的新 commit SHA **完全一致后**，才允许 `git update-ref` 同步 `refs/heads/main` 和 `refs/remotes/origin/main`；**SHA 不一致绝不 `update-ref`**（否则本地指向假 SHA，后续 push 非快进被拦），保留工作区原样等 SSH 恢复后直接 `git push` 对齐，**绝不可因此强推**。
 7. 核验脚本注意：PowerShell 先存 `$gitExit = $LASTEXITCODE` 再调 `gh api`；`gh api` 404 时 stdout 也含 JSON，校验 SHA 需过滤 `^[0-9a-f]{40}$`；判断 tag 是否存在用 `git show-ref --verify --quiet refs/tags/<tag>` 看退出码。
 
 ## 五、回滚手册（三档，不强推 `main`）
@@ -80,6 +80,12 @@ git checkout main
 git push origin main
 ```
 
+使用前提与中断恢复（务必先看）：
+
+- 执行前必须 `git status` 干净且已 `git fetch origin` 取到最新远端 `main`；若远端在操作期间又进了新提交，最后 `push` 会被非快进保护拒绝（安全，不会覆盖远端），此时禁止强推，先执行 `git checkout main` 回到分支再重查方案。
+- `git checkout <标签>` 会进入 detached HEAD 并替换工作区已跟踪文件；若因工作区有未提交改动导致 checkout 中止，`main` 尚未被改动，直接 `git checkout main` 恢复原分支即可。
+- `git branch -f main HEAD` 只改本地分支指针、不动远端（若 `main` 在另一个 git worktree 被占用会拒绝执行）。整条序列已在临时仓库经两次独立实测（含 Hermes 评审复测）：结果文件树精确等于目标标签，对远端为快进推送。
+
 回滚推送后同样要确认 Actions `completed success` 且线上 URL 已变。
 
 ### 红线与服务器保护
@@ -106,7 +112,7 @@ git push origin main
 2. **恢复 SSH（一条脚本自动完成）**：
    - Windows PowerShell：`powershell -ExecutionPolicy Bypass -File "<Axon路径>\Profane\Assets\github-ssh\restore-github-ssh.ps1"`
    - macOS / Linux：`bash "<Axon路径>/Profane/Assets/github-ssh/restore-github-ssh.sh"`
-   - 脚本自动完成：拷私钥/公钥到 `~/.ssh/` → 修权限（Windows `icacls` 仅当前用户 `(F)` / Unix `chmod 600`）→ 写 `~/.ssh/config` → 实测 `ssh -T git@github.com` 看到 `Hi AstralWanderder!` 才报成功。
+   - 脚本自动完成：拷私钥到 `~/.ssh/` 并用 `ssh-keygen -y` 从私钥重算公钥（保证严格匹配）→ 修权限（Windows `icacls` 仅当前用户 `(F)` / Unix `chmod 600`）→ 写 `~/.ssh/config`（遇旧同名 GitHub 块先备份为带时间戳的 `config.bak-时间戳`，不覆盖旧备份）→ 实测 `ssh -T git@github.com` 看到 `Hi AstralWanderder!` 才报成功。**必须用上面的 `-File` / `bash` 命令运行，不要整段粘贴进交互控制台**（粘贴方式下 `$PSScriptRoot` 为空会找不到私钥）。
 3. **登录 `gh`**：运行 `gh auth login` 登录一次（供 `gh api` 查 Pages 构建 / Actions / Ruleset 用；git 推拉不依赖它）。
 4. **确认发布目录**：若 `Axon` 是整目录拷回的，两个 `GitHubPages` 连同各自 `.git` 与 SSH `origin` 已原样就位，执行 `git fetch` 确认即可；若需重新克隆：
 
