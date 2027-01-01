@@ -184,12 +184,24 @@ class PortalBuilder:
 
 def main():
     import argparse
-    parser = argparse.ArgumentParser(description="AstroUnion Portal Site Generator")
+    parser = argparse.ArgumentParser(
+        description="[ARCHIVED LEGACY - DO NOT RUN ON LIVE GitHubPages] Hardcoded historical generator. Refuses to write into any GitHubPages directory by default."
+    )
     parser.add_argument("--source-root", default="D:/AstroNexus/AstroUnion/星枢联盟", help="星枢联盟项目根目录")
     parser.add_argument("--output-dir", default="D:/AstroNexus/AstroUnion/AstroUnion", help="门户站输出目录")
+    parser.add_argument("--i-know-this-destroys-current-portal", action="store_true", help="Override archive safety guard (never pass this for live site)")
     args = parser.parse_args()
 
-    builder = PortalBuilder(Path(args.source_root), Path(args.output_dir))
+    out_resolved = Path(args.output_dir).resolve()
+    parts_lower = [p.lower() for p in out_resolved.parts]
+    if "githubpages" in parts_lower and not getattr(args, "i_know_this_destroys_current_portal"):
+        raise SystemExit(
+            "REFUSED: output-dir points into a GitHubPages publish repository. "
+            "This is an archived legacy script with stale hardcoded data; edit the live HTML/CSS/JS files directly instead."
+        )
+
+    print("WARNING: running archived legacy generator; verify output outside GitHubPages.")
+    builder = PortalBuilder(Path(args.source_root), out_resolved)
     builder.build_all()
     print("Portal site generated successfully")
 

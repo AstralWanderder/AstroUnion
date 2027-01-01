@@ -1,6 +1,6 @@
 # ==============================================
 # github-pages (AstroUnion) Git 忽略规则
-# 维护者：神无 (Kanna) · 映道者
+# 发布规则与目录边界见 .github/PUBLISHING.md
 # ==============================================
 
 # ------------------------------
@@ -66,3 +66,6 @@ node_modules/
 
 # Block local PDF exports from publishing repo (.md is published as HTML only)
 *.pdf
+*.orig
+*.rej
+*.bak

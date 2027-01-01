@@ -15,25 +15,26 @@
 
 - 曾因另建 `Temenos\AstroUnion` 克隆目录从旧基线推送远端顶掉 `92ba9c6` 造成分叉；已合并回并删除该多余目录。**所有发布改动只在本目录做**，不另建克隆直推远端。如需合入外部提交，先在本目录 fetch 后 merge 合并历史。
 - 当前历史已合入并需保持的成果：「立法者」术语（不出现「独角兽」）、SVG 资产、去赞助区/爱发电/ETH 地址、邮箱 `iastralwanderer@qq.com`、GitHub 链接指向 `AstralWanderder`。
+- `robots.txt` 只写 `User-agent: *` / `Allow: /`（原先指向首页 HTML 的 `Sitemap:` 是无效写法，已删；除非真的生成并维护 `sitemap.xml` 否则不加 Sitemap 行）。
 - 详情页统一 `pages/index.html`，不恢复 `pages/charter.html`；样式脚本统一引用根目录 `../portal.css` / `../i18n.js`（根页用 `portal.css` / `i18n.js`），不在 `pages/` 放重复副本。
 - 本仓库无 `.nojekyll` 走 GitHub Actions（`deploy-portal.yml`）上传根目录 `.` 发布，但非点文件依然会被原样部署到公网（除非在 workflow 中排除，或放进 `.github/` 点目录）。因此**维护文档与脚本统一放 `.github/` 下**。
 
 ## 二、归档脚本说明（不要对线上根目录运行）
 
-原 `scripts/build-portal.py` 已移至 `.github/scripts/build-portal.py` 归档（保留原代码不删除，同时不再被 Pages 公开部署）。它不参与线上部署工作流，内部数据为硬编码旧数据且会把 `portal.css`/`i18n.js` 复制进 `pages/`，用 `--output-dir` 指向本仓库根目录运行会破坏当前已统一的页面。**日常持续更新直接编辑对应 HTML/CSS/JS 文件即可，不要运行该脚本生成线上页面。**
+原 `scripts/build-portal.py` 已移至 `.github/scripts/build-portal.py` 归档（保留原代码不删除，同时不再被 Pages 公开部署）。它不参与线上部署工作流，内部数据为硬编码旧数据且会把 `portal.css`/`i18n.js` 复制进 `pages/`，用 `--output-dir` 指向本仓库根目录运行会破坏当前已统一的页面。**日常持续更新直接编辑对应 HTML/CSS/JS 文件即可，不要运行该脚本生成线上页面。**脚本 `main()` 已加硬保护：`--output-dir` 路径只要包含 `GitHubPages` 目录会直接报错退出（`REFUSED`），不会写入任何文件。
 
 SVG 说明：当前 HTML 未通过 `<img>`/`href` 引用 SVG，正本保留在 `assets/`（3 个文件）供后续页面嵌入使用；`pages/` 下重复的 3 个 SVG 副本已删除。
 
 ## 三、页面与视觉统一规范
 
 - **所有页面（含 `pages/` 子页）右上角控制条**：HTML 中直接写完整 `.nav-tools`（`.theme-switch` 三个 `.theme-btn[data-set-theme]`：自动/浅色/深色，SVG 图标 + 34px 外框/26px 按钮；紧邻 `.lang-pair` 两个 `.lang-opt[data-lang]`：中/EN），不依赖 JS 注入裸按钮。类名不要用旧 `.theme-toggle` / `.lang-toggle`。
-- **主题**：`i18n.js` 与 `<head>` 预绘脚本共用 `localStorage["ar-theme-pref"]`（`auto`/`light`/`dark`，默认 `dark`，`auto` 跟随系统实时变化；兼容读旧 `astro_theme` 作首次迁移回退）。
+- **主题**：`i18n.js` 与 `<head>` 预绘脚本共用 `localStorage["ar-theme-pref"]`（`auto`/`light`/`dark`，默认 `dark`，`auto` 跟随系统实时变化；未设置 `ar-theme-pref` 时兼容回退读旧 `astro_theme` 的 `light`/`dark`）。
 - **语言**：`i18n.js` 按时区默认（中国时区/UTC+8 → `zh`，其他 → `en`），手动点中/EN 写 `astro_lang` 并优先；文案一律通过 `innerHTML` 应用 `data-zh` / `data-en`（允许属性值含 `<span>`/`<br>`）。
 - **动态星空**：所有页面在 `i18n.js` 前引入 `starfield.js`（根页 `starfield.js`，子页 `../starfield.js`）。底色在 `html`、`body` 透明、`.sf-cosmos` 为 `z-index: -1`；不恢复旧的内联 `<canvas id="stars">` 和重复 `<head>` 标签。
 
 ## 四、日常提交、版本锚点与推送核验
 
-1. 改前 `git status` 干净；备份拷入文件若带 `ReadOnly` 导致 git 报 `Permission denied`，递归清只读属性（不改 ACL）。
+1. 改前 `git status` 干净；备份拷入文件若带 `ReadOnly` 导致 git 报 `Permission denied`，递归清只读属性（不改 ACL）。仓库 `.gitattributes` 配置 `* text=auto`（仓库内 LF，`.md`/`.py` 在 Windows 检出 CRLF），提交时提示 LF/CRLF 转换警告属正常，不要为了消警告去改 `.gitattributes`。`*.orig`/`*.rej`/`*.bak` 已被 `.gitignore` 忽略，冲突残留文件不要提交。
 2. 一事一 commit（单次法则校订、单页更新、一次全局样式调整分开），message 写明内容。
 3. 推送与核验：
    - `git push origin main`（本机偶发连接重置，先 `gh api repos/AstralWanderder/AstroUnion/commits/main --jq .sha` 查远端是否已是本地 HEAD，未到再重试）；
@@ -42,6 +43,8 @@ SVG 说明：当前 HTML 未通过 `<img>`/`href` 引用 SVG，正本保留在 `
    - commit 历史随时可回滚（`git log --oneline -- <路径>` 查文件历史）；
    - `rel-YYYYMMDD-N` 附注标签在阶段性稳定点打并 `git push origin refs/tags/rel-YYYYMMDD-N`；
    - **GitHub Release 只给重要基线或作者点名节点建**（如首个基线 `rel-20270102-1`），日常小改不逐次建 Release。
+6. 改 `deploy-portal.yml` 注意：修改或新增 `.github/workflows/` 文件要求 token 带 `workflow` scope（当前 token 无此权限，GitHub 会返回 404），非必要不要改 workflow 文件；如确需改，先向作者说明需补授权。
+7. **本机 `github.com:443` 直连超时但 `gh api` 正常时的推送兜底**：用 Git Data API（`POST git/blobs` → `POST git/trees` 带 `base_tree` → `POST git/commits` → `PATCH git/refs/heads/main` 且 `force:false`）在确认本地 HEAD 父提交等于远端 `main` 后推送普通提交（不传 `force`，不碰 workflow 文件），再用本地重建相同 commit 对象 `git update-ref` 同步 `refs/heads/main` 和 `refs/remotes/origin/main`。
 5. 核验脚本注意：PowerShell 先存 `$gitExit` 再调 `gh api`；过滤 40 位 SHA 防 404 JSON；判断 tag 用 `git show-ref --verify --quiet`。
 
 ## 五、回滚手册（三档，不强推 `main`）
