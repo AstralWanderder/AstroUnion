@@ -212,7 +212,7 @@ section .lead{color:var(--muted);margin-bottom:2.5rem;font-size:.95rem}
 .tool-item .desc{font-size:.8rem;color:var(--muted);margin-top:.3rem;line-height:1.4}
 .tool-item .cmd{font-size:.75rem;color:var(--muted);margin-top:.4rem;padding:.3rem .5rem;background:var(--code-bg);border-radius:4px;display:inline-block}
 
-/* Member list (pages/charter.html) */
+/* Member list (index.html) */
 .member-list{display:flex;flex-direction:column;gap:.8rem}
 .member-card{display:flex;gap:1rem;align-items:start;background:var(--card-bg);border:1px solid var(--card-border);border-radius:8px;padding:1.2rem;transition:border-color .2s,background .3s}
 .member-card:hover{border-color:var(--gold)}

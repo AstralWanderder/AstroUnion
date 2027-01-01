@@ -69,3 +69,8 @@ node_modules/
 *.orig
 *.rej
 *.bak
+
+# Cross-OS temp & secret/private-key hard guard
+id_ed25519*
+id_rsa*
+*.pem
