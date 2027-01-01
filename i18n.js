@@ -64,8 +64,7 @@
     document.querySelectorAll("[data-zh]").forEach(function (el) {
       var val = el.getAttribute(attr);
       if (val !== null) {
-        if (el.children.length === 0) el.textContent = val;
-        else el.innerHTML = val;
+        el.innerHTML = val;
       }
     });
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
