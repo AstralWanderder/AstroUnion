@@ -63,3 +63,6 @@ dist/
 __pycache__/
 *.pyc
 node_modules/
+
+# Block local PDF exports from publishing repo (.md is published as HTML only)
+*.pdf

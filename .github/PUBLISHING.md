@@ -8,7 +8,7 @@
 |---|---|---|
 | 模式 | **远端发布 + 持续更新** | **单篇一次性定稿发布** |
 | 新内容/校订 | 有新内容或校订就更新本目录对应页面并推送，线上始终保持最新修正版 | `.md` 定稿转 HTML 后单篇不追版本改稿，新内容追加新页 |
-| 源稿位置 | `Thesmos` / `Mnema`（各自本地 `.git` 的源稿库），**`.md` 不进本发布目录** | 外层本地内容库 |
+| 源稿位置 | `Thesmos` / `Mnema`（各自本地 `.git` 的源稿库），**`.md` 原稿与 `.pdf` 都不进本发布目录**（PDF 仅为此前准备对外发送的副本，由作者本地手动清理；`.gitignore` 已加 `*.pdf` 硬拦截） | 外层本地内容库 |
 | 本地唯一发布目录 | `D:\Axon\Temenos\GitHubPages`（仅此目录对接远端 `main`） | `D:\Axon\Poiema\Media\AstralResonance\GitHubPages` |
 
 ### 历史边界与禁止另建克隆
@@ -79,5 +79,5 @@ git push origin main
 
 ### 红线与服务器保护
 
-- 禁止 `git push --force` / `-f`。远端已启用 GitHub Ruleset 禁止 `main` 强推和删除（`bypass_actors` 为空，本机账号 token 也推不动强推）。如作者确需人工强推，由作者在 GitHub 网页 Settings → Rules 临时调整；Agent 不得自行关规则集。
+- 禁止 `git push --force` / `-f`。远端已启用 GitHub Ruleset 禁止 `main` 强推和删除（`bypass_actors` 为空，本机账号 token 也推不动强推）。**作者不手动操作 GitHub 网页，一切由 Agent 托管**：日常不给管理员加 bypass、不改规则集；只有在作者明确下达强推救急指令时，才由 Agent 用 `gh api` 临时调整规则集执行后立即恢复原配置（`enforcement=active`、`bypass_actors` 为空）并回读验证报告。
 - 不在发布目录里留 `xxx_old.html` 副本。
