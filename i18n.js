@@ -1,14 +1,15 @@
 /**
- * AstroUnion Bilingual + Theme Engine
- * - Theme: default dark; manual toggle (dark/light) persisted in localStorage["astro_theme"]
+ * AstroUnion Bilingual + Theme Engine (unified 3-state controls + timezone default)
+ * - Theme: 3-state auto/light/dark via localStorage["ar-theme-pref"], default "dark" (auto follows system)
  * - Language: default by timezone (UTC+8 / China timezone -> zh, others -> en);
  *   manual 中/EN click persisted in localStorage["astro_lang"]
  */
 (function () {
   var LANG_KEY = "astro_lang";
-  var THEME_KEY = "astro_theme";
+  var THEME_KEY = "ar-theme-pref";
   var curLang = "zh";
-  var curTheme = "dark";
+  var curPref = "dark";
+  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
 
   function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -27,31 +28,33 @@
     return isZhTz() ? "zh" : "en";
   }
 
-  function detectTheme() {
+  function detectThemePref() {
     var s = safeGet(THEME_KEY);
-    if (s === "light" || s === "dark") return s;
+    if (s === "auto" || s === "light" || s === "dark") return s;
+    var leg = safeGet("astro_theme");
+    if (leg === "light" || leg === "dark") return leg;
     return "dark";
   }
 
-  function updateThemeButtons(theme) {
-    document.querySelectorAll(".theme-toggle").forEach(function (btn) {
-      var isDark = theme === "dark";
-      var icon = isDark ? "☀️" : "🌙";
-      var zh = isDark ? "切换到浅色" : "切换到深色";
-      var en = isDark ? "Switch to Light" : "Switch to Dark";
-      var text = curLang === "en" ? en : zh;
-      btn.innerHTML = '<span class="theme-icon" aria-hidden="true">' + icon + '</span> <span class="theme-label" data-zh="' + zh + '" data-en="' + en + '">' + text + '</span>';
-      btn.setAttribute("aria-label", text);
-      btn.title = text;
+  function refreshTheme() {
+    var resolved = curPref === "auto" ? (mq && mq.matches ? "dark" : "light") : curPref;
+    document.documentElement.setAttribute("data-theme", resolved);
+    document.documentElement.setAttribute("data-theme-pref", curPref);
+    document.querySelectorAll(".theme-btn[data-set-theme]").forEach(function (btn) {
+      var on = btn.getAttribute("data-set-theme") === curPref;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
 
-  function applyTheme(theme, save) {
-    if (theme !== "light" && theme !== "dark") theme = "dark";
-    curTheme = theme;
-    document.documentElement.setAttribute("data-theme", theme);
-    if (save) safeSet(THEME_KEY, theme);
-    updateThemeButtons(theme);
+  function applyTheme(pref, save) {
+    if (["auto", "light", "dark"].indexOf(pref) === -1) pref = "dark";
+    curPref = pref;
+    refreshTheme();
+    if (save) {
+      safeSet(THEME_KEY, pref);
+      if (pref === "light" || pref === "dark") safeSet("astro_theme", pref);
+    }
   }
 
   function applyLang(lang, save) {
@@ -66,49 +69,35 @@
       }
     });
     document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-    document.querySelectorAll(".lang-btn").forEach(function (btn) {
-      btn.classList.toggle("lang-active", btn.getAttribute("data-lang") === lang);
+    document.querySelectorAll(".lang-pair [data-lang], .lang-btn[data-lang]").forEach(function (btn) {
+      var on = btn.getAttribute("data-lang") === lang;
+      btn.classList.toggle("lang-active", on);
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
     if (save) safeSet(LANG_KEY, lang);
   }
 
-  function ensureThemeButtons() {
-    document.querySelectorAll("nav .links").forEach(function (box) {
-      if (!box.querySelector(".theme-toggle")) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "theme-toggle";
-        var lg = box.querySelector(".lang-toggle");
-        if (lg && lg.parentNode === box) box.insertBefore(btn, lg.nextSibling);
-        else box.appendChild(btn);
-      }
-    });
-    // Fallback for nav without .links wrapper
-    document.querySelectorAll("nav").forEach(function (nav) {
-      if (!nav.querySelector(".theme-toggle") && nav.querySelector(".lang-toggle")) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "theme-toggle";
-        var lg = nav.querySelector(".lang-toggle");
-        lg.parentNode.insertBefore(btn, lg.nextSibling);
-      }
-    });
+  if (mq) {
+    var onSys = function () { if (curPref === "auto") refreshTheme(); };
+    if (mq.addEventListener) mq.addEventListener("change", onSys);
+    else if (mq.addListener) mq.addListener(onSys);
   }
 
   window.astroSetLang = function (lang) { applyLang(lang, true); };
-  window.astroSetTheme = function (theme) { applyTheme(theme, true); };
+  window.astroSetTheme = function (pref) { applyTheme(pref, true); };
   window.astroGetLang = function () { return curLang; };
-  window.astroGetTheme = function () { return curTheme; };
+  window.astroGetTheme = function () { return curPref; };
 
   document.addEventListener("click", function (e) {
     var t = e.target;
     while (t && t !== document) {
-      if (t.classList && t.classList.contains("lang-btn")) {
-        applyLang(t.getAttribute("data-lang"), true);
+      if (t.getAttribute && t.getAttribute("data-set-theme")) {
+        applyTheme(t.getAttribute("data-set-theme"), true);
         return;
       }
-      if (t.classList && t.classList.contains("theme-toggle")) {
-        applyTheme(curTheme === "dark" ? "light" : "dark", true);
+      if (t.getAttribute && t.getAttribute("data-lang") && (t.classList.contains("lang-opt") || t.classList.contains("lang-btn"))) {
+        applyLang(t.getAttribute("data-lang"), true);
         return;
       }
       t = t.parentNode;
@@ -116,8 +105,7 @@
   });
 
   function init() {
-    ensureThemeButtons();
-    applyTheme(detectTheme(), false);
+    applyTheme(detectThemePref(), false);
     applyLang(detectLang(), false);
   }
 

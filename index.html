@@ -1,14 +1,28 @@
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="dark">
 <head>
-<head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title data-zh="星枢联盟 | AstroUnion" data-en="AstroUnion | 星枢联盟">星枢联盟 | AstroUnion</title>
-<script>(function(){var t="dark";try{var s=localStorage.getItem("astro_theme");if(s==="light"||s==="dark")t=s;}catch(e){}document.documentElement.setAttribute("data-theme",t);})();</script>
+<script>
+(function () {
+  var pref = "dark";
+  try {
+    var s = localStorage.getItem("ar-theme-pref");
+    if (!s) {
+      var leg = localStorage.getItem("astro_theme");
+      if (leg === "light" || leg === "dark") s = leg;
+    }
+    if (["auto", "light", "dark"].indexOf(s) !== -1) pref = s;
+  } catch (e) {}
+  var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var resolved = pref === "auto" ? (sysDark ? "dark" : "light") : pref;
+  document.documentElement.setAttribute("data-theme", resolved);
+  document.documentElement.setAttribute("data-theme-pref", pref);
+})();
+</script>
 <link rel="stylesheet" href="portal.css">
 </head>
 <body>
-<canvas id="stars"></canvas>
 <nav>
   <div class="logo"
     data-zh='<span style="font-size:1.1rem;margin-right:4px">🪐</span>星枢'
@@ -22,11 +36,7 @@
     <a href="pages/verses.html" data-zh="星之诗" data-en="AstroVerse">星之诗</a>
     <a href="pages/skills.html" data-zh="开源技能" data-en="Open Skills">开源技能</a>
     <a href="pages/roadmap.html" data-zh="路标" data-en="Roadmap">路标</a>
-    <div class="lang-toggle">
-      <button class="lang-btn lang-active" data-lang="zh">中</button>
-      <button class="lang-btn" data-lang="en">EN</button>
-    </div>
-    <button class="theme-toggle" type="button" aria-label="Theme"><span class="theme-icon">☀️</span> <span class="theme-label" data-zh="切换到浅色" data-en="Switch to Light">切换到浅色</span></button>
+    <div class="nav-tools"><div class="theme-switch" role="group" aria-label="外观模式：自动跟随系统、浅色、深色"><button type="button" class="theme-btn" data-set-theme="auto" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5v2h3v2H6v-2h3v-2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v10h16V7H4z"/></svg><span>自动</span></button><button type="button" class="theme-btn" data-set-theme="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0-6h1.5v3.5H10.5V1H12zm0 20h1.5v2.5H10.5V21H12zM3.5 11H1v2h2.5v-2zm19.5 0H20.5v2H23v-2zM4.9 3.2L7.3 5.6 5.8 7.1 3.4 4.7l1.5-1.5zm14.2 15.2l2.4 2.4-1.5 1.5-2.4-2.4 1.5-1.5zM19.1 3.2l1.5 1.5-2.4 2.4-1.5-1.5 2.4-2.4zM4.9 18.4l1.5 1.5-2.4 2.4-1.5-1.5 2.4-2.4z"/></svg><span>浅色</span></button><button type="button" class="theme-btn active" data-set-theme="dark" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>深色</span></button></div><div class="lang-pair" role="group" aria-label="语言 / Language"><button type="button" class="lang-opt lang-active" data-lang="zh">中</button><button type="button" class="lang-opt" data-lang="en">EN</button></div></div>
   </div>
 </nav>
 
@@ -281,9 +291,10 @@
   </span>
 </footer>
 
+<script src="starfield.js"></script>
 <script src="i18n.js"></script>
 <script>
-(function(){var c=document.getElementById('stars'),ctx=c.getContext('2d');var stars=[],W,H;function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;var n=Math.floor(W*H/8000);stars=[];for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:0.3+Math.random()*1.5,ba:0.15+Math.random()*0.5,sp:0.8+Math.random()*3,ph:Math.random()*Math.PI*2})}function draw(t){ctx.clearRect(0,0,W,H);for(var i=0;i<stars.length;i++){var s=stars[i];var op=s.ba*(0.3+0.7*(0.5+0.5*Math.sin(t*0.0008*s.sp+s.ph)));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle='rgba(200,205,230,'+op.toFixed(3)+')';ctx.fill()}requestAnimationFrame(draw)}resize();window.addEventListener('resize',resize);requestAnimationFrame(draw)})();
+
 (function(){var nums=document.querySelectorAll('.hero-stats .num');nums.forEach(function(el){var target=parseInt(el.getAttribute('data-target'),10)||0,dur=1200,start=null;function step(ts){if(!start)start=ts;var p=Math.min((ts-start)/dur,1);var e=1-Math.pow(1-p,3);el.textContent=Math.round(e*target);if(p<1)requestAnimationFrame(step);else el.textContent=target}requestAnimationFrame(step)})})();
 </script>
 </body>
