@@ -39,7 +39,7 @@ SVG 说明：当前 HTML 未通过 `<img>`/`href` 引用 SVG，正本保留在 `
 1. 改前 `git status` 干净；备份拷入文件若带 `ReadOnly` 导致 git 报 `Permission denied`，递归清只读属性（不改 ACL）。仓库 `.gitattributes` 配置 `* text=auto`（仓库内 LF，`.md`/`.py` 在 Windows 检出 CRLF），提交时提示 LF/CRLF 转换警告属正常，不要为了消警告去改 `.gitattributes`。`*.orig`/`*.rej`/`*.bak` 已被 `.gitignore` 忽略，冲突残留文件不要提交。
 2. 一事一 commit（单次法则校订、单页更新、一次全局样式调整分开），message 写明内容。
 3. 推送与核验：
-   - `git push origin main`（本机偶发连接重置，先 `gh api repos/AstralWanderder/AstroUnion/commits/main --jq .sha` 查远端是否已是本地 HEAD，未到再重试）；
+   - `git push origin main`：`origin` 已切为 **SSH 地址** `git@github.com:AstralWanderder/AstroUnion.git`（2027-01-02 起启用），git 推拉走 SSH 密钥 `~/.ssh/id_ed25519_github`，查状态/部署走 `gh api`（HTTPS `api.github.com`）。推送后用 `gh api repos/AstralWanderder/AstroUnion/commits/main --jq .sha` 核对远端 SHA 与本地 HEAD 一致；
    - 本仓库走 Actions 发布，查 `gh api "repos/AstralWanderder/AstroUnion/actions/runs?per_page=1"` 最新 run 为 `completed success` 且 `head_sha` 匹配当前 `main` 后，实测线上 URL 200。
 4. 锚点分层：
    - commit 历史随时可回滚（`git log --oneline -- <路径>` 查文件历史）；
@@ -86,3 +86,36 @@ git push origin main
 
 - 禁止 `git push --force` / `-f`。远端已启用 GitHub Ruleset 禁止 `main` 强推和删除（`bypass_actors` 为空，本机账号 token 也推不动强推）。**作者不手动操作 GitHub 网页，一切由 Agent 托管**：日常不给管理员加 bypass、不改规则集；只有在作者明确下达强推救急指令时，才由 Agent 用 `gh api` 临时调整规则集执行后立即恢复原配置（`enforcement=active`、`bypass_actors` 为空）并回读验证报告。
 - 不在发布目录里留 `xxx_old.html` 副本。
+
+## 附：重装系统 / 更换电脑快速恢复（5 分钟还原）
+
+### 平时需要保存什么（核心就 2 个文件 + 可选 2 项）
+
+1. **必存·私钥**：`C:\Users\AstralWanderer\.ssh\id_ed25519_github`（决定能不能推送代码的唯一凭证。**私钥绝不要传 GitHub 仓库或公开网盘**，存本地备份盘、移动硬盘或加密压缩包；你放在 `D:\Axon\Profane\Assets\` 本地备份可以，别外传）。
+2. **必存·公钥**：同目录 `id_ed25519_github.pub`（不敏感；万一没存，恢复时用 `ssh-keygen -y -f id_ed25519_github > id_ed25519_github.pub` 可从私钥一键导出）。
+3. **建议存·SSH 配置**：同目录 `config`（里面用的是 `~/.ssh/id_ed25519_github` 相对用户目录写法，换新系统、换用户名也不用改）。
+4. **你已存的恢复码**：`github-recovery-codes.md` 继续留好——它用于找回 GitHub 账号登录/过两步验证，与 SSH 密钥是两回事，两者互不替代。
+5. **可选**：外层本地安全网的 `.git` 目录（只存在于本地，远端 clone 拉不回来；若想保留本地防删历史可一并备份，但换机后同样严禁 push 它）。
+
+### 换机/重装后 4 步恢复
+
+1. 装回基础工具：Git for Windows、GitHub CLI（`gh`）、Python（脚本用）。
+2. 把备份的 `id_ed25519_github` 和 `.pub`（及 `config`）放回新系统的 `%USERPROFILE%\.ssh\`，然后在 PowerShell 执行权限修正（防止 OpenSSH 报私钥权限过宽）：
+
+```powershell
+$k = "$env:USERPROFILE\.ssh\id_ed25519_github"
+icacls $k /inheritance:r
+icacls $k /grant:r "$($env:USERNAME):(R,W)"
+ssh -o BatchMode=yes -T git@github.com
+# 看到 "Hi AstralWanderder! You've successfully authenticated" 即 SSH 就绪
+```
+
+3. `gh auth login` 重新登录一次命令行工具（用于 `gh api` 查 Pages 构建/Actions/Ruleset，和 SSH 推拉互不依赖）。
+4. 恢复两个发布目录（若本地目录也备份了，直接整目录连同各自 `.git` 拷回原路径即可）：
+
+```powershell
+git clone git@github.com:AstralWanderder/AstralResonance.git "D:\Axon\Poiema\Media\AstralResonance\GitHubPages"
+git clone git@github.com:AstralWanderder/AstroUnion.git "D:\Axon\Temenos\GitHubPages"
+```
+
+> 克隆回远端发布仓库只得到公开内容，外层本地安全网 `.git` 不会自动生成；外层本地 git 需要重建与否由作者决定，Agent 不擅自在外层 `git init` 或绑定 `origin`。
