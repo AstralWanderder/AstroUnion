@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
 """
+"Archived legacy generator (kept under .github/scripts so Pages never serves it publicly).
+Not run by deploy workflow. Contains hardcoded legacy data and copies portal.css/i18n.js into pages/.
+Do not run with --output-dir pointed at the live GitHubPages root.
+
 AstroUnion Portal Site Generator - Minimal Version
 只重新生成首页 index.html 的动态数据部分，其他页面直接复用现有文件
 """

@@ -1,0 +1,83 @@
+# AstroUnion（Temenos 门户）发布维护手册（唯一版本）
+
+> 本文件位于 `.github/PUBLISHING.md`：GitHub 仓库网页可读，**GitHub Pages 不发布 `.github/` 点目录**（线上返回 404）。根 `README.md` 为公开简介。改规则只改本文件。
+
+## 一、发布模式：远端持续发布 + 更新（区别于 AstralResonance）
+
+| 维度 | **Temenos / AstroUnion（本站）** | **AstralResonance** |
+|---|---|---|
+| 模式 | **远端发布 + 持续更新** | **单篇一次性定稿发布** |
+| 新内容/校订 | 有新内容或校订就更新本目录对应页面并推送，线上始终保持最新修正版 | `.md` 定稿转 HTML 后单篇不追版本改稿，新内容追加新页 |
+| 源稿位置 | `Thesmos` / `Mnema`（各自本地 `.git` 的源稿库），**`.md` 不进本发布目录** | 外层本地内容库 |
+| 本地唯一发布目录 | `D:\Axon\Temenos\GitHubPages`（仅此目录对接远端 `main`） | `D:\Axon\Poiema\Media\AstralResonance\GitHubPages` |
+
+### 历史边界与禁止另建克隆
+
+- 曾因另建 `Temenos\AstroUnion` 克隆目录从旧基线推送远端顶掉 `92ba9c6` 造成分叉；已合并回并删除该多余目录。**所有发布改动只在本目录做**，不另建克隆直推远端。如需合入外部提交，先在本目录 fetch 后 merge 合并历史。
+- 当前历史已合入并需保持的成果：「立法者」术语（不出现「独角兽」）、SVG 资产、去赞助区/爱发电/ETH 地址、邮箱 `iastralwanderer@qq.com`、GitHub 链接指向 `AstralWanderder`。
+- 详情页统一 `pages/index.html`，不恢复 `pages/charter.html`；样式脚本统一引用根目录 `../portal.css` / `../i18n.js`（根页用 `portal.css` / `i18n.js`），不在 `pages/` 放重复副本。
+- 本仓库无 `.nojekyll` 走 GitHub Actions（`deploy-portal.yml`）上传根目录 `.` 发布，但非点文件依然会被原样部署到公网（除非在 workflow 中排除，或放进 `.github/` 点目录）。因此**维护文档与脚本统一放 `.github/` 下**。
+
+## 二、归档脚本说明（不要对线上根目录运行）
+
+原 `scripts/build-portal.py` 已移至 `.github/scripts/build-portal.py` 归档（保留原代码不删除，同时不再被 Pages 公开部署）。它不参与线上部署工作流，内部数据为硬编码旧数据且会把 `portal.css`/`i18n.js` 复制进 `pages/`，用 `--output-dir` 指向本仓库根目录运行会破坏当前已统一的页面。**日常持续更新直接编辑对应 HTML/CSS/JS 文件即可，不要运行该脚本生成线上页面。**
+
+SVG 说明：当前 HTML 未通过 `<img>`/`href` 引用 SVG，正本保留在 `assets/`（3 个文件）供后续页面嵌入使用；`pages/` 下重复的 3 个 SVG 副本已删除。
+
+## 三、页面与视觉统一规范
+
+- **所有页面（含 `pages/` 子页）右上角控制条**：HTML 中直接写完整 `.nav-tools`（`.theme-switch` 三个 `.theme-btn[data-set-theme]`：自动/浅色/深色，SVG 图标 + 34px 外框/26px 按钮；紧邻 `.lang-pair` 两个 `.lang-opt[data-lang]`：中/EN），不依赖 JS 注入裸按钮。类名不要用旧 `.theme-toggle` / `.lang-toggle`。
+- **主题**：`i18n.js` 与 `<head>` 预绘脚本共用 `localStorage["ar-theme-pref"]`（`auto`/`light`/`dark`，默认 `dark`，`auto` 跟随系统实时变化；兼容读旧 `astro_theme` 作首次迁移回退）。
+- **语言**：`i18n.js` 按时区默认（中国时区/UTC+8 → `zh`，其他 → `en`），手动点中/EN 写 `astro_lang` 并优先；文案一律通过 `innerHTML` 应用 `data-zh` / `data-en`（允许属性值含 `<span>`/`<br>`）。
+- **动态星空**：所有页面在 `i18n.js` 前引入 `starfield.js`（根页 `starfield.js`，子页 `../starfield.js`）。底色在 `html`、`body` 透明、`.sf-cosmos` 为 `z-index: -1`；不恢复旧的内联 `<canvas id="stars">` 和重复 `<head>` 标签。
+
+## 四、日常提交、版本锚点与推送核验
+
+1. 改前 `git status` 干净；备份拷入文件若带 `ReadOnly` 导致 git 报 `Permission denied`，递归清只读属性（不改 ACL）。
+2. 一事一 commit（单次法则校订、单页更新、一次全局样式调整分开），message 写明内容。
+3. 推送与核验：
+   - `git push origin main`（本机偶发连接重置，先 `gh api repos/AstralWanderder/AstroUnion/commits/main --jq .sha` 查远端是否已是本地 HEAD，未到再重试）；
+   - 本仓库走 Actions 发布，查 `gh api "repos/AstralWanderder/AstroUnion/actions/runs?per_page=1"` 最新 run 为 `completed success` 且 `head_sha` 匹配当前 `main` 后，实测线上 URL 200。
+4. 锚点分层：
+   - commit 历史随时可回滚（`git log --oneline -- <路径>` 查文件历史）；
+   - `rel-YYYYMMDD-N` 附注标签在阶段性稳定点打并 `git push origin refs/tags/rel-YYYYMMDD-N`；
+   - **GitHub Release 只给重要基线或作者点名节点建**（如首个基线 `rel-20270102-1`），日常小改不逐次建 Release。
+5. 核验脚本注意：PowerShell 先存 `$gitExit` 再调 `gh api`；过滤 40 位 SHA 防 404 JSON；判断 tag 用 `git show-ref --verify --quiet`。
+
+## 五、回滚手册（三档，不强推 `main`）
+
+### A. 只回滚单个页面/文件（首选）
+
+```bash
+git checkout <稳定标签或SHA> -- pages/roadmap.html
+git commit -m "rollback: restore pages/roadmap.html from <标签或SHA>"
+git push origin main
+```
+
+### B. 撤销某一笔错误提交
+
+```bash
+git revert <出错提交SHA> --no-edit
+git push origin main
+```
+（merge 提交加 `-m 1`；有冲突先解决 `git add` 后 `git commit --no-edit`，不强推。）
+
+### C. 整站回滚到旧标签（慎用）
+
+> 会把目标标签之后的合法校订和其他页面更新一并退回旧状态。用前先执行 `git log --oneline <目标标签>..HEAD` 检查将受影响的提交，优先用 A/B 替代。已实测以下序列文件树精确等于目标标签且为快进合并：
+
+```bash
+# 前置：git status 干净，git fetch origin 同步最新 main
+git checkout <稳定标签>
+git merge --no-ff -s ours origin/main -m "Rollback whole site to <稳定标签>"
+git branch -f main HEAD
+git checkout main
+git push origin main
+```
+
+回滚推送后同样要确认 Actions `completed success` 且线上 URL 已变。
+
+### 红线与服务器保护
+
+- 禁止 `git push --force` / `-f`。远端已启用 GitHub Ruleset 禁止 `main` 强推和删除（`bypass_actors` 为空，本机账号 token 也推不动强推）。如作者确需人工强推，由作者在 GitHub 网页 Settings → Rules 临时调整；Agent 不得自行关规则集。
+- 不在发布目录里留 `xxx_old.html` 副本。
