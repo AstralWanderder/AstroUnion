@@ -87,35 +87,31 @@ git push origin main
 - 禁止 `git push --force` / `-f`。远端已启用 GitHub Ruleset 禁止 `main` 强推和删除（`bypass_actors` 为空，本机账号 token 也推不动强推）。**作者不手动操作 GitHub 网页，一切由 Agent 托管**：日常不给管理员加 bypass、不改规则集；只有在作者明确下达强推救急指令时，才由 Agent 用 `gh api` 临时调整规则集执行后立即恢复原配置（`enforcement=active`、`bypass_actors` 为空）并回读验证报告。
 - 不在发布目录里留 `xxx_old.html` 副本。
 
-## 附：重装系统 / 更换电脑快速恢复（5 分钟还原）
+## 附：重装系统 / 更换电脑快速恢复（Axon 随身备份制）
 
-### 平时需要保存什么（核心就 2 个文件 + 可选 2 项）
+### 既定备份事实（2027-01-02 起）
 
-1. **必存·私钥**：`C:\Users\AstralWanderer\.ssh\id_ed25519_github`（决定能不能推送代码的唯一凭证。**私钥绝不要传 GitHub 仓库或公开网盘**，存本地备份盘、移动硬盘或加密压缩包；你放在 `D:\Axon\Profane\Assets\` 本地备份可以，别外传）。
-2. **必存·公钥**：同目录 `id_ed25519_github.pub`（不敏感；万一没存，恢复时用 `ssh-keygen -y -f id_ed25519_github > id_ed25519_github.pub` 可从私钥一键导出）。
-3. **建议存·SSH 配置**：同目录 `config`（里面用的是 `~/.ssh/id_ed25519_github` 相对用户目录写法，换新系统、换用户名也不用改）。
-4. **你已存的恢复码**：`github-recovery-codes.md` 继续留好——它用于找回 GitHub 账号登录/过两步验证，与 SSH 密钥是两回事，两者互不替代。
-5. **可选**：外层本地安全网的 `.git` 目录（只存在于本地，远端 clone 拉不回来；若想保留本地防删历史可一并备份，但换机后同样严禁 push 它）。
+- 作者换电脑 / 重装 / 换操作系统时，`Axon` 目录会**整体带走**（含本地 git 历史、`.md` 源稿、规则文档）。
+- GitHub SSH 密钥备份固定存放在 `<Axon>/Profane/Assets/`（如 Windows 本机 `D:\Axon\Profane\Assets\`），该目录**不在任何 git 仓库内**，文件为：
+  - `id_ed25519_github`：私钥备份（敏感，绝不复制进任何 `.git` 仓库或公开网盘）；
+  - `id_ed25519_github.pub`：公钥（私钥丢失公钥文件时可由脚本用 `ssh-keygen -y` 自动重算）；
+  - `restore-github-ssh.ps1`：Windows 一键恢复脚本；
+  - `restore-github-ssh.sh`：macOS / Linux 一键恢复脚本（LF 行尾）。
+- 恢复脚本按**脚本自身所在目录**定位私钥，因此 `Axon` 拷到新系统后即使盘符/挂载点变化也能直接运行；脚本不会覆盖无关的 SSH 配置（如已有同名 `Host github.com` 块会先备份 `config.bak` 再前置新块）。
+- 另有 `github-recovery-codes.md`（GitHub 账号两步验证恢复码）同存在 `Assets\` 下，与 SSH 密钥用途不同、互不替代。
 
-### 换机/重装后 4 步恢复
+### 换机/重装恢复步骤（5 分钟）
 
-1. 装回基础工具：Git for Windows、GitHub CLI（`gh`）、Python（脚本用）。
-2. 把备份的 `id_ed25519_github` 和 `.pub`（及 `config`）放回新系统的 `%USERPROFILE%\.ssh\`，然后在 PowerShell 执行权限修正（防止 OpenSSH 报私钥权限过宽）：
-
-```powershell
-$k = "$env:USERPROFILE\.ssh\id_ed25519_github"
-icacls $k /inheritance:r
-icacls $k /grant:r "$($env:USERNAME):(R,W)"
-ssh -o BatchMode=yes -T git@github.com
-# 看到 "Hi AstralWanderder! You've successfully authenticated" 即 SSH 就绪
-```
-
-3. `gh auth login` 重新登录一次命令行工具（用于 `gh api` 查 Pages 构建/Actions/Ruleset，和 SSH 推拉互不依赖）。
-4. 恢复两个发布目录（若本地目录也备份了，直接整目录连同各自 `.git` 拷回原路径即可）：
+1. 把整个 `Axon` 目录拷回新电脑（建议仍放原路径如 `D:\Axon`，非必须）。
+2. **恢复 SSH（任选其一）**：
+   - 一条脚本自动完成（推荐）：
+     - Windows PowerShell：`powershell -ExecutionPolicy Bypass -File "<Axon路径>\Profane\Assets\restore-github-ssh.ps1"`
+     - macOS / Linux：`bash "<Axon路径>/Profane/Assets/restore-github-ssh.sh"`
+   - 脚本会自动完成：拷私钥/公钥到 `~/.ssh/` → 修权限（Windows `icacls` 限当前用户 / Unix `chmod 600`）→ 写好 `~/.ssh/config` → 实测 `ssh -T git@github.com` 看到 `Hi AstralWanderder!` 才报成功。
+3. **登录 `gh`**：运行 `gh auth login` 登录一次（供 `gh api` 查 Pages 构建 / Actions / Ruleset 用；git 推拉不依赖它）。
+4. **确认发布目录**：若 `Axon` 是整目录拷回的，两个 `GitHubPages` 连同各自 `.git` 与 SSH `origin` 已原样就位，执行 `git fetch` 确认即可；若需重新克隆，命令为：
 
 ```powershell
 git clone git@github.com:AstralWanderder/AstralResonance.git "D:\Axon\Poiema\Media\AstralResonance\GitHubPages"
 git clone git@github.com:AstralWanderder/AstroUnion.git "D:\Axon\Temenos\GitHubPages"
 ```
-
-> 克隆回远端发布仓库只得到公开内容，外层本地安全网 `.git` 不会自动生成；外层本地 git 需要重建与否由作者决定，Agent 不擅自在外层 `git init` 或绑定 `origin`。
