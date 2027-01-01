@@ -17,13 +17,15 @@
 - 当前历史已合入并需保持的成果：「立法者」术语（不出现「独角兽」）、SVG 资产、去赞助区/爱发电/ETH 地址、邮箱 `iastralwanderer@qq.com`、GitHub 链接指向 `AstralWanderder`。
 - `robots.txt` 只写 `User-agent: *` / `Allow: /`（原先指向首页 HTML 的 `Sitemap:` 是无效写法，已删；除非真的生成并维护 `sitemap.xml` 否则不加 Sitemap 行）。
 - 详情页统一 `pages/index.html`，不恢复 `pages/charter.html`；样式脚本统一引用根目录 `../portal.css` / `../i18n.js`（根页用 `portal.css` / `i18n.js`），不在 `pages/` 放重复副本。
-- 本仓库无 `.nojekyll` 走 GitHub Actions（`deploy-portal.yml`）上传根目录 `.` 发布，但非点文件依然会被原样部署到公网（除非在 workflow 中排除，或放进 `.github/` 点目录）。因此**维护文档与脚本统一放 `.github/` 下**。
+- 本仓库无 `.nojekyll` 走 GitHub Actions（`deploy-portal.yml`）上传根目录 `.` 发布，但非点文件依然会被原样部署到公网（除非在 workflow 中排除，或放进 `.github/` 点目录）。因此**仓库维护文档统一放 `.github/` 下**。
 
-## 二、归档脚本说明（不要对线上根目录运行）
+## 二、历史脚本与残留清理说明
 
-原 `scripts/build-portal.py` 已移至 `.github/scripts/build-portal.py` 归档（保留原代码不删除，同时不再被 Pages 公开部署）。它不参与线上部署工作流，内部数据为硬编码旧数据且会把 `portal.css`/`i18n.js` 复制进 `pages/`，用 `--output-dir` 指向本仓库根目录运行会破坏当前已统一的页面。**日常持续更新直接编辑对应 HTML/CSS/JS 文件即可，不要运行该脚本生成线上页面。**脚本 `main()` 已加硬保护：`--output-dir` 路径只要包含 `GitHubPages` 目录会直接报错退出（`REFUSED`），不会写入任何文件。
+早期仓库自带的旧生成脚本 `build-portal.py` 内含写死的旧数据且会把 `portal.css`/`i18n.js` 复制进 `pages/` 覆盖现网结构，已从当前代码树删除（只在 git 历史和早期标签 `rel-20270102-1` 中留档）。**不要从历史恢复它来生成首页**；日常持续更新一律直接编辑对应的 HTML/CSS/JS 文件。原 `.github/scripts/` 目录随之取消，`.github/` 下只保留本手册与现有 CI 工作流（`.github/workflows/deploy-portal.yml`）。
 
 SVG 说明：当前 HTML 未通过 `<img>`/`href` 引用 SVG，正本保留在 `assets/`（3 个文件）供后续页面嵌入使用；`pages/` 下重复的 3 个 SVG 副本已删除。
+
+**仓库卫生与清理闭环**：收工前跑 `git status --ignored --short` 确保本地无未跟踪或忽略的残留（如 `__pycache__`、`.pyc`、临时包）；废弃页面/重复文件直接 `git rm` 不建备份目录；删文件或改路径后全仓搜索文件名，同步清理 `README.md` 与本手册中的失效引用。
 
 ## 三、页面与视觉统一规范
 
