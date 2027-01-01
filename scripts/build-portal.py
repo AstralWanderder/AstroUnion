@@ -35,7 +35,7 @@ class PortalBuilder:
         print("Generated: index.html")
 
         # 2. 复用现有页面文件
-        for page in ["pages/charter.html", "pages/codex.html", "pages/roadmap.html", "pages/skills.html", "pages/verses.html"]:
+        for page in ["pages/index.html", "pages/codex.html", "pages/roadmap.html", "pages/skills.html", "pages/verses.html"]:
             src = self.output_dir / page
             if src.exists():
                 content = src.read_text(encoding="utf-8")

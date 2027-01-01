@@ -33,66 +33,33 @@
 }
 
 /* Light theme */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg:#f8f9fa;
-    --surface:#ffffff;
-    --border:#e0e4e8;
-    --text:#24292e;
-    --muted:#586069;
-    --gold:#b37400;
-    --teal:#22863a;
-    --blue:#0366d6;
-    --warm:#cb2431;
-    
-    --nav-bg:rgba(255,255,255,.95);
-    --nav-border:var(--border);
-    --card-bg:var(--surface);
-    --card-border:var(--border);
-    --card-hover-border:var(--gold);
-    --btn-active-color:var(--gold);
-    --btn-active-border:rgba(179,116,0,.4);
-    --link-color:var(--gold);
-    --link-hover:#9a5e00;
-    --footer-bg:transparent;
-    --footer-border:var(--border);
-    --section-border:var(--border);
-    --input-bg:var(--surface);
-    --input-border:var(--border);
-    --code-bg:#f1f8ff;
-    --code-border:var(--border);
-    --badge-bg:var(--surface);
-    --badge-border:var(--border);
-  }
-}
-
 /* Manual theme toggle support */
 [data-theme="light"] {
-  --bg:#f8f9fa;
+  --bg:#f5f4f0;
   --surface:#ffffff;
-  --border:#e0e4e8;
-  --text:#24292e;
-  --muted:#586069;
-  --gold:#b37400;
-  --teal:#22863a;
-  --blue:#0366d6;
-  --warm:#cb2431;
-  
-  --nav-bg:rgba(255,255,255,.95);
+  --border:#e5e1d8;
+  --text:#1e2638;
+  --muted:#5b6376;
+  --gold:#9a6200;
+  --teal:#0d7a5f;
+  --blue:#1d4ed8;
+  --warm:#c2410c;
+
+  --nav-bg:rgba(245,244,240,.86);
   --nav-border:var(--border);
   --card-bg:var(--surface);
   --card-border:var(--border);
   --card-hover-border:var(--gold);
   --btn-active-color:var(--gold);
-  --btn-active-border:rgba(179,116,0,.4);
+  --btn-active-border:rgba(154,98,0,.38);
   --link-color:var(--gold);
-  --link-hover:#9a5e00;
+  --link-hover:#7a4b00;
   --footer-bg:transparent;
   --footer-border:var(--border);
   --section-border:var(--border);
   --input-bg:var(--surface);
   --input-border:var(--border);
-  --code-bg:#f1f8ff;
+  --code-bg:#f0eee8;
   --code-border:var(--border);
   --badge-bg:var(--surface);
   --badge-border:var(--border);
@@ -355,3 +322,17 @@ section .lead{color:var(--muted);margin-bottom:2.5rem;font-size:.95rem}
 
 /* Section title */
 .section-title{font-size:1.2rem;font-weight:500;color:var(--gold);margin:2rem 0 1rem;padding-bottom:.3rem;border-bottom:1px solid var(--section-border)}
+/* Polished light-mode surfaces */
+html[data-theme="light"] body {
+  background-image: radial-gradient(circle at 12% 0%, rgba(212,168,76,.09), transparent 52%), radial-gradient(circle at 92% 6%, rgba(76,184,152,.08), transparent 48%);
+  background-attachment: fixed;
+}
+[data-theme="light"] .card, [data-theme="light"] .p-card, [data-theme="light"] .m-card,
+[data-theme="light"] .entry, [data-theme="light"] .skill-card, [data-theme="light"] .contact-item {
+  box-shadow: 0 6px 22px rgba(20,24,40,.05);
+}
+[data-theme="light"] .card:hover, [data-theme="light"] .p-card:hover, [data-theme="light"] .m-card:hover {
+  box-shadow: 0 12px 30px rgba(154,98,0,.10);
+}
+[data-theme="light"] #stars { opacity: .25; }
+.theme-toggle { flex-shrink: 0; }
