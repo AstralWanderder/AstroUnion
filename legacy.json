@@ -1,0 +1,43 @@
+{
+  "release": 0,
+  "note": "Release 0 (equivalent migration): dist/ = exactly these legacy files, byte-for-byte, plus .nojekyll. Removed when Release 1 lands.",
+  "site": {
+    "origin": "https://astralwanderder.github.io",
+    "base_path": "/AstroUnion",
+    "site_name": "AstroUnion 星枢联盟",
+    "expected_repo": "AstralWanderder/AstroUnion",
+    "expected_origin_ssh": "git@github.com:AstralWanderder/AstroUnion.git"
+  },
+  "pages": [
+    "index.html",
+    "pages/codex.html",
+    "pages/index.html",
+    "pages/roadmap.html",
+    "pages/skills.html",
+    "pages/verses.html"
+  ],
+  "assets": [
+    "assets/five-domains.svg",
+    "assets/five-layers.svg",
+    "assets/hybrid-spectrum.svg",
+    "i18n.js",
+    "portal.css",
+    "robots.txt",
+    "starfield.js"
+  ],
+  "files": {
+    "assets/five-domains.svg": "69d552b74481efb1b3d330f71844d6524a2e6f078a7ec66513a0f1be402fb60c",
+    "assets/five-layers.svg": "246d5ebef9d6eb7078252e2078e29a462e1c9ec735c0e63dd4776e52c84509b7",
+    "assets/hybrid-spectrum.svg": "f4bc6188123758c0b43b457edc83dc6584b5a76fc9dbf96863621113526278f1",
+    "i18n.js": "3c2c1685d9095df964fb74396135a21eb03b355dd31180aff0c93f339d785d54",
+    "index.html": "d02d59ba35570b17055429301752dc0cb27c273d2e67fe41f541a0ed2b28029a",
+    "pages/codex.html": "26954c7449f3c86266cb2b77c7584209f02965b71e8871d4128664c0b5c441c3",
+    "pages/index.html": "40187945fc66826175654e578cb1247a6658e064a355643e89d9c01aba1eec41",
+    "pages/roadmap.html": "20802bd5bd55ad84fb5c76fd76da1ce9d6c524e4cffb2149e54efb4cacf2a173",
+    "pages/skills.html": "51e7967a1aed3221061983e0cab3d4e534436f18c20bf1de7c0e345d5ee1f909",
+    "pages/verses.html": "3a3241afa2aa3b8c5be2c57ea4f8d2c45fe58c3ddeda3a0df4adf69084099a2c",
+    "portal.css": "4e9058de04b4b8b5350c37b99ef64ec484f6549656906e4987471754e4dd6747",
+    "robots.txt": "16ceb5ee3e0dc13aa9adf31a3ebbe45a1d965b8c2b9f72eaf84e5911e140ed95",
+    "starfield.js": "56f5a42d17f157aa0effbcc090565f943c41c58be7f9b85a25d3472acd0854c4"
+  }
+}

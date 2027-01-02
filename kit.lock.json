@@ -1,0 +1,15 @@
+{
+  "files": {
+    ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
+    ".github/OPS.md": "9aaf15a6b0206fdc6466a911e3c03e7aa34fcded0aa9807e0973043bf5f78c2c",
+    ".github/workflows/pages.yml": "7b984a3f03189013c2fb12ccd3dc40ef6e699f7d03204f12d39be71eb8b7efb8",
+    ".gitignore": "4f1c4c765c3693a48bda2906ab24cc8369772ff9ae60d53c8b95ea22bf2183ef",
+    "AGENTS.md": "92f8afd98f3ba5c3687d46caac41e938f6b66e4279aeb49dcadc42937e7f0ff7",
+    "README.md": "c67bfc9e4e468a03d78dbbe03817fe266a751dd2922008d04ce64297e6c9bc8e",
+    "tools/site.py": "b45dfcd6f95a942c751e73bfa1563491a61606e50e226daaf505ba1f8fb9fd9d"
+  },
+  "kit_version": "1.0.0",
+  "pair_hash": "6487770733821feb330114b7875a4e681f0b96b2bf34d9c2cbcab5ece501cb79",
+  "profile": "pipeline",
+  "source": "D:\\Axon\\Profane\\Agent\\Tools\\site-kit"
+}

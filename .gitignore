@@ -1,72 +1,13 @@
-# ==============================================
-# github-pages (AstroUnion) Git 忽略规则
-# 发布规则与目录边界见 .github/PUBLISHING.md
-# ==============================================
-
-# ------------------------------
-# 1. 本地环境与编辑器配置
-# ------------------------------
-.claude/
-.vscode/
-!.vscode/settings.json
-*.code-workspace
-
-# ------------------------------
-# 2. 敏感信息与凭据（不得提交！）
-# ------------------------------
-.env
-.env.*
-
-# ------------------------------
-# 3. 系统与临时文件
-# ------------------------------
-Thumbs.db
-Desktop.ini
-*.tmp
-*.temp
-.DS_Store
-*~
-*.swp
-*.swo
-*.bak
-
-# ------------------------------
-# 4. 日志与调试文件
-# ------------------------------
-*.log
-debug.log
-logs/
-
-# ------------------------------
-# 5. 编译与构建产物
-# ------------------------------
-bin/
-obj/
-build/
 dist/
-*.exe
-*.dll
-*.pak
-*.manifest
-*.pdb
-*.ilk
-*.obj
-*.lib
-*.exp
+.dist-build-*/
+.dist-old-*/
 __pycache__/
 *.pyc
-node_modules/
-
-# Block local PDF exports from publishing repo (.md is published as HTML only)
-*.pdf
-*.orig
-*.rej
-
-# Cross-OS temp & secret/private-key hard guard
+.env
+.env.*
+API_Key.md
 id_ed25519*
 id_rsa*
 *.pem
-
-# Private credential hard guard (narrow names; keep article slugs with secret/password unblocked)
-API_Key.md
 *.ppk
+*.pdf
