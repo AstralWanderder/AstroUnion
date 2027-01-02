@@ -330,25 +330,23 @@ html[data-theme="light"] {
 }
 [data-theme="light"] #stars { opacity: .25; }
 
-/* Unified control cluster (same geometry as AstralResonance & feature page) */
-.nav-tools{display:inline-flex;align-items:center;gap:10px;flex-wrap:nowrap;flex-shrink:0;margin-left:.4rem}
-.theme-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;height:34px;box-sizing:border-box;border-radius:999px;border:1px solid var(--border);background:var(--code-bg)}
-.theme-switch .theme-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:26px;padding:0 10px;box-sizing:border-box;cursor:pointer;border:none;background:transparent;color:var(--muted);font-size:12px;line-height:1;font-family:var(--font);font-weight:500;white-space:nowrap;border-radius:999px;transition:background .18s,color .18s,box-shadow .18s}
-.theme-switch .theme-btn svg{width:13px;height:13px;fill:currentColor;flex-shrink:0}
-.theme-switch .theme-btn:hover{color:var(--text);background:none}
-.theme-switch .theme-btn.active{background:rgba(212,168,76,.15);color:var(--btn-active-color);box-shadow:0 0 0 1px var(--btn-active-border)}
-.lang-pair{display:inline-flex;align-items:center;gap:2px;height:34px;padding:3px;box-sizing:border-box;border:1px solid var(--btn-active-border);border-radius:999px;background:var(--code-bg)}
-.lang-pair .lang-opt{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 10px;box-sizing:border-box;border:none;background:transparent;border-radius:999px;color:var(--muted);font-size:12px;font-weight:600;line-height:1;font-family:var(--font);cursor:pointer;transition:background .15s,color .15s}
-.lang-pair .lang-opt:hover{color:var(--btn-active-color);background:none}
-.lang-pair .lang-opt.active,.lang-pair .lang-opt.lang-active{background:rgba(212,168,76,.15);color:var(--btn-active-color)}
-[data-theme="light"] .theme-switch .theme-btn.active{background:rgba(154,98,0,.10)}
-[data-theme="light"] .lang-pair .lang-opt.active,[data-theme="light"] .lang-pair .lang-opt.lang-active{background:rgba(154,98,0,.10)}
 nav .links{flex-wrap:wrap}
 @media (max-width: 1120px){
   nav{height:auto;min-height:48px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:8px}
   nav .links{gap:.6rem .85rem}
 }
-@media (max-width: 640px){
-  .theme-switch .theme-btn{padding:0 8px;font-size:11.5px}
-  .lang-pair .lang-opt{padding:0 8px}
+
+/* ---- site-kit bridge: 把 TG(星枢金) 色板映射到共用控件变量（kit.css 提供几何与字体栈） ---- */
+:root {
+  --font: var(--kit-font-sans);
+  --kit-ctl-bg: var(--code-bg);
+  --kit-ctl-border: var(--border);
+  --kit-ctl-color: var(--muted);
+  --kit-ctl-hover: var(--text);
+  --kit-ctl-active-bg: rgba(212, 168, 76, .15);
+  --kit-ctl-active-color: var(--btn-active-color);
+  --kit-ctl-active-shadow: 0 0 0 1px var(--btn-active-border);
+}
+[data-theme="light"] {
+  --kit-ctl-active-bg: rgba(154, 98, 0, .10);
 }

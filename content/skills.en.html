@@ -1,0 +1,78 @@
+<div class="container">
+
+<div class="hero-section">
+  <h1>Open Skills</h1>
+  <div class="sub">Open-source Agent Skills by AstroUnion (星枢联盟) — 7 original skills that enhance AI agent reliability, reasoning depth, and multi-agent collaboration. Built on the Agent Skills open standard (SKILL.md), compatible with Claude Code, WorkBuddy, Cursor and 30+ tools.</div>
+  <div class="tagline">"Skills are replaceable; the soul is not — SOUL ≠ Skills."</div>
+</div>
+
+<div class="repo-bar">
+  <a class="repo-btn" href="https://github.com/AstralWanderder/astro-skills" target="_blank">⭐ <span>GitHub Repo · astro-skills</span></a>
+  <a class="repo-btn secondary" href="https://github.com/AstralWanderder/astro-skills/blob/main/LICENSE" target="_blank">📄 Apache 2.0</a>
+</div>
+<div class="repo-bar" style="gap:.5rem;margin-top:.6rem">
+  <a href="https://github.com/AstralWanderder/astro-skills/stargazers" target="_blank"><img src="https://img.shields.io/github/stars/AstralWanderder/astro-skills?style=flat-square&amp;color=d4a84c&amp;labelColor=1a1a26" alt="GitHub stars" loading="lazy"></a>
+  <a href="https://github.com/AstralWanderder/astro-skills/releases" target="_blank"><img src="https://img.shields.io/github/v/release/AstralWanderder/astro-skills?style=flat-square&amp;color=d4a84c&amp;labelColor=1a1a26" alt="Latest release" loading="lazy"></a>
+  <a href="https://github.com/AstralWanderder/astro-skills/commits/main" target="_blank"><img src="https://img.shields.io/github/last-commit/AstralWanderder/astro-skills?style=flat-square&amp;color=8888a0&amp;labelColor=1a1a26" alt="Last commit" loading="lazy"></a>
+</div>
+
+<div class="cat-title">🛡️ <span>Guardrails</span></div>
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/AstralWanderder/astro-skills/tree/main/skills/kernel-security" target="_blank">kernel-security</a></div>
+    <p>Kernel security protocol: write protection for identity/soul files, backup-first policy, safe Git operation rules.</p>
+  </div>
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/AstralWanderder/astro-skills/tree/main/skills/context-guard" target="_blank">context-guard</a></div>
+    <p>Context overflow protection: chunked reading of large files, context budget management.</p>
+  </div>
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/AstralWanderder/astro-skills/tree/main/skills/semantic-stitching-guard" target="_blank">semantic-stitching-guard</a></div>
+    <p>Anti-hallucination for fact stitching: citation alignment and verification when merging facts from multiple sources.</p>
+  </div>
+</div>
+
+<div class="cat-title">🧠 <span>Thinking</span></div>
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/AstralWanderder/astro-skills/tree/main/skills/origin-thinking" target="_blank">origin-thinking</a></div>
+    <p>Origin thinking: first-principles decomposition and root-cause analysis workflow. Hand over the mirror, not the answer.</p>
+  </div>
+</div>
+
+<div class="cat-title">⚙️ <span>Productivity</span></div>
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/AstralWanderder/astro-skills/tree/main/skills/archive" target="_blank">archive</a></div>
+    <p>Archiving: event logging and historical document management.</p>
+  </div>
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/AstralWanderder/astro-skills/tree/main/skills/safe-path-migration" target="_blank">safe-path-migration</a></div>
+    <p>Safe path-reference migration: batch-update absolute path references after root rename/move, avoiding backup recursion and long-path pitfalls.</p>
+  </div>
+</div>
+
+<div class="cat-title">🌈 <span>Collaboration</span></div>
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/AstralWanderder/astro-skills/tree/main/skills/bifrost" target="_blank">bifrost</a></div>
+    <p>Bifrost structured cross-agent collaboration: multi-agent discussion protocol with messaging script (includes scripts/bifrost.py).</p>
+  </div>
+</div>
+
+<div class="install-box">
+  <h2>📦 Installation</h2>
+  <p>Copy a skill directory into your tool's skills path. Once installed, skills trigger automatically when you describe a relevant task:</p>
+  <pre>git clone https://github.com/AstralWanderder/astro-skills.git
+
+<span class="c"># Claude Code</span>
+cp -r astro-skills/skills/&lt;skill-name&gt; ~/.claude/skills/
+
+<span class="c"># WorkBuddy</span>
+cp -r astro-skills/skills/&lt;skill-name&gt; ~/.workbuddy/skills/</pre>
+  <div class="notice">
+    <span class="hl">Security note: </span><span>Skills may instruct an agent to run local commands. Read the full SKILL.md before installing — just as you would review any open-source code.</span>
+  </div>
+</div>
+
+</div>

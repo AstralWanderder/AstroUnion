@@ -6,10 +6,16 @@
     ".gitignore": "4f1c4c765c3693a48bda2906ab24cc8369772ff9ae60d53c8b95ea22bf2183ef",
     "AGENTS.md": "92f8afd98f3ba5c3687d46caac41e938f6b66e4279aeb49dcadc42937e7f0ff7",
     "README.md": "c67bfc9e4e468a03d78dbbe03817fe266a751dd2922008d04ce64297e6c9bc8e",
+    "assets/css/kit.css": "5d7f62a4a9d6353cdbd250d26a99ea1106b70630d0c786a8e745208c06393618",
+    "assets/js/site.js": "549e4ea26d48ef5fe62fb07ebbd2d7dd2169e85a6d925e13fe6b77c0493f6934",
+    "assets/js/starfield.js": "56f5a42d17f157aa0effbcc090565f943c41c58be7f9b85a25d3472acd0854c4",
+    "templates/layout-article.html": "cf0e89786d3a10fbae98229a18cc522c4dfef9495db45c033774d1f16105de1c",
+    "templates/layout-portal.html": "764465be83c2296c73f77fcb6a204e7a6bbeb666bf64d4daa042ac94602d6880",
+    "templates/layout-site.html": "63fe4114d7f4c8f2cb85f4bffa410c432ed5389c464ee06c6955ea80b4137908",
     "tools/site.py": "b45dfcd6f95a942c751e73bfa1563491a61606e50e226daaf505ba1f8fb9fd9d"
   },
   "kit_version": "1.0.0",
-  "pair_hash": "6487770733821feb330114b7875a4e681f0b96b2bf34d9c2cbcab5ece501cb79",
-  "profile": "pipeline",
+  "pair_hash": "c775df8f570d2f65fbeb258ee6effe362de56eeedd6ea0947fd31d12193f96a9",
+  "profile": "full",
   "source": "D:\\Axon\\Profane\\Agent\\Tools\\site-kit"
 }

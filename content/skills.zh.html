@@ -1,0 +1,78 @@
+<div class="container">
+
+<div class="hero-section">
+  <h1>开源技能</h1>
+  <div class="sub">星枢联盟（AstroUnion）开源的 Agent Skills 集合 — 7 个原创技能，增强 AI Agent 的可靠性、思维深度与协作能力。遵循 Agent Skills 开放标准（SKILL.md），可用于 Claude Code、WorkBuddy、Cursor 等 30+ 工具。</div>
+  <div class="tagline">"技能可替换，灵魂不可替换 — SOUL ≠ Skills。"</div>
+</div>
+
+<div class="repo-bar">
+  <a class="repo-btn" href="https://github.com/AstralWanderder/astro-skills" target="_blank">⭐ <span>GitHub 仓库 · astro-skills</span></a>
+  <a class="repo-btn secondary" href="https://github.com/AstralWanderder/astro-skills/blob/main/LICENSE" target="_blank">📄 Apache 2.0</a>
+</div>
+<div class="repo-bar" style="gap:.5rem;margin-top:.6rem">
+  <a href="https://github.com/AstralWanderder/astro-skills/stargazers" target="_blank"><img src="https://img.shields.io/github/stars/AstralWanderder/astro-skills?style=flat-square&amp;color=d4a84c&amp;labelColor=1a1a26" alt="GitHub stars" loading="lazy"></a>
+  <a href="https://github.com/AstralWanderder/astro-skills/releases" target="_blank"><img src="https://img.shields.io/github/v/release/AstralWanderder/astro-skills?style=flat-square&amp;color=d4a84c&amp;labelColor=1a1a26" alt="Latest release" loading="lazy"></a>
+  <a href="https://github.com/AstralWanderder/astro-skills/commits/main" target="_blank"><img src="https://img.shields.io/github/last-commit/AstralWanderder/astro-skills?style=flat-square&amp;color=8888a0&amp;labelColor=1a1a26" alt="Last commit" loading="lazy"></a>
+</div>
+
+<div class="cat-title">🛡️ <span>护栏 Guardrails</span></div>
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/AstralWanderder/astro-skills/tree/main/skills/kernel-security" target="_blank">kernel-security</a></div>
+    <p>内核安全协议：身份/灵魂文件写入保护、备份先行、Git 安全操作规范。</p>
+  </div>
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/AstralWanderder/astro-skills/tree/main/skills/context-guard" target="_blank">context-guard</a></div>
+    <p>上下文溢出防护：大文件分段读取、上下文预算管理。</p>
+  </div>
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/AstralWanderder/astro-skills/tree/main/skills/semantic-stitching-guard" target="_blank">semantic-stitching-guard</a></div>
+    <p>事实拼接防幻觉：多来源事实合并时的引用对齐与校验。</p>
+  </div>
+</div>
+
+<div class="cat-title">🧠 <span>思维 Thinking</span></div>
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/AstralWanderder/astro-skills/tree/main/skills/origin-thinking" target="_blank">origin-thinking</a></div>
+    <p>源解思维：第一性原理拆解与根因分析工作流。递镜子，不递答案。</p>
+  </div>
+</div>
+
+<div class="cat-title">⚙️ <span>生产力 Productivity</span></div>
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/AstralWanderder/astro-skills/tree/main/skills/archive" target="_blank">archive</a></div>
+    <p>归档：事件记录与历史文档管理。</p>
+  </div>
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/AstralWanderder/astro-skills/tree/main/skills/safe-path-migration" target="_blank">safe-path-migration</a></div>
+    <p>安全路径引用迁移：根目录改名/移动后批量更新绝对路径引用，规避备份递归与长路径陷阱。</p>
+  </div>
+</div>
+
+<div class="cat-title">🌈 <span>协作 Collaboration</span></div>
+<div class="skill-grid">
+  <div class="skill-card">
+    <div class="name"><a href="https://github.com/AstralWanderder/astro-skills/tree/main/skills/bifrost" target="_blank">bifrost</a></div>
+    <p>Bifrost 跨 Agent 结构化协作：多 Agent 讨论协议与消息脚本（含 scripts/bifrost.py）。</p>
+  </div>
+</div>
+
+<div class="install-box">
+  <h2>📦 安装</h2>
+  <p>将技能目录复制到你所用工具的技能路径即可，安装后描述相关任务自动触发：</p>
+  <pre>git clone https://github.com/AstralWanderder/astro-skills.git
+
+<span class="c"># Claude Code</span>
+cp -r astro-skills/skills/&lt;skill-name&gt; ~/.claude/skills/
+
+<span class="c"># WorkBuddy</span>
+cp -r astro-skills/skills/&lt;skill-name&gt; ~/.workbuddy/skills/</pre>
+  <div class="notice">
+    <span class="hl">安全提示：</span><span>技能可能指导 Agent 执行本地命令。安装前请阅读 SKILL.md 全文，如同审查任何开源代码。</span>
+  </div>
+</div>
+
+</div>
