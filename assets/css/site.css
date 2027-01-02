@@ -336,7 +336,7 @@ nav .links{flex-wrap:wrap}
   nav .links{gap:.6rem .85rem}
 }
 
-/* ---- site-kit bridge: 把 TG(星枢金) 色板映射到共用控件变量（kit.css 提供几何与字体栈） ---- */
+/* ---- site-kit bridge: 把 AU(星枢金) 色板映射到共用控件变量（kit.css 提供几何与字体栈） ---- */
 :root {
   --font: var(--kit-font-sans);
   --kit-ctl-bg: var(--code-bg);

@@ -1,10 +1,10 @@
 {
   "files": {
     ".gitattributes": "d60f352d0db1404c70afb4bb8b2ca3fd1c610572aa40720e8a0b7baa7885418c",
-    ".github/OPS.md": "9aaf15a6b0206fdc6466a911e3c03e7aa34fcded0aa9807e0973043bf5f78c2c",
+    ".github/OPS.md": "89a6ba108f504a27651975e40c67f78051445a491239969c4517e06fbbc1cefe",
     ".github/workflows/pages.yml": "7b984a3f03189013c2fb12ccd3dc40ef6e699f7d03204f12d39be71eb8b7efb8",
     ".gitignore": "4f1c4c765c3693a48bda2906ab24cc8369772ff9ae60d53c8b95ea22bf2183ef",
-    "AGENTS.md": "92f8afd98f3ba5c3687d46caac41e938f6b66e4279aeb49dcadc42937e7f0ff7",
+    "AGENTS.md": "0568a5f38eae332425a008d3b911d7b07e5f6d256c3199d0d4674795aac75de5",
     "README.md": "c67bfc9e4e468a03d78dbbe03817fe266a751dd2922008d04ce64297e6c9bc8e",
     "assets/css/kit.css": "5d7f62a4a9d6353cdbd250d26a99ea1106b70630d0c786a8e745208c06393618",
     "assets/js/site.js": "549e4ea26d48ef5fe62fb07ebbd2d7dd2169e85a6d925e13fe6b77c0493f6934",
@@ -14,8 +14,8 @@
     "templates/layout-site.html": "63fe4114d7f4c8f2cb85f4bffa410c432ed5389c464ee06c6955ea80b4137908",
     "tools/site.py": "b03cf5f7cb7dd02ed39e6fa2e959b1e108fb424c1e2e909aed87fd6d4c9d0cfb"
   },
-  "kit_version": "1.0.1",
-  "pair_hash": "1a092aa70731ee891ec6817c249a893da8a133b905ebcc75b8b345602c0f399e",
+  "kit_version": "1.0.2",
+  "pair_hash": "e3823087f52ce2ac56cc71e3ac3f35f6481822868d16cc8589e60b9367762e23",
   "profile": "full",
   "source": "D:\\Axon\\Profane\\Agent\\Tools\\site-kit"
 }

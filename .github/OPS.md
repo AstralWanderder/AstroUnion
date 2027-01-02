@@ -4,7 +4,7 @@ This file is for humans and authorized operators only. It is stored in `.github/
 
 ## 1. Repositories and local paths (baseline)
 - AR remote: `git@github.com:AstralWanderder/AstralResonance.git` (GitHub repo name `AstralWanderder/AstralResonance`), local canonical inner repo: `D:\Axon\Poiema\Media\AstralResonance\GitHubPages`. Public base URL: `https://astralwanderder.github.io/AstralResonance/`.
-- TG remote: `git@github.com:AstralWanderder/AstroUnion.git` (GitHub repo name `AstroUnion` intentionally kept; do not rename or create a parallel local `D:\Axon\Temenos\AstroUnion` working tree), local canonical inner repo: `D:\Axon\Temenos\GitHubPages`. Public base URL: `https://astralwanderder.github.io/AstroUnion/`.
+- AU remote: `git@github.com:AstralWanderder/AstroUnion.git` (GitHub repo name `AstroUnion` intentionally kept; do not rename or create a parallel local `D:\Axon\Temenos\AstroUnion` working tree), local canonical inner repo: `D:\Axon\Temenos\GitHubPages`. Public base URL: `https://astralwanderder.github.io/AstroUnion/`.
 - Outer `D:\Axon\Poiema\Media\AstralResonance\.git`: local offline version safety net only (protects local source `.md` drafts from accidental edits/deletion). It must have **zero** git remotes and zero branch upstreams so `push/pull/fetch` fail at configuration level. Local `git add/commit` and `git checkout -- <file>` recovery work normally inside it. Never merge its `main` into an inner repo's `main`.
 - `Temenos` itself has no `.git` at root; its source content subdirectories (`Thesmos`, `Mnema`) keep their own local `.git` repositories.
 
