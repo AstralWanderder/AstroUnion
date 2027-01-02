@@ -1051,15 +1051,22 @@ def wait_for_actions_and_live(site, sha, timeout_sec):
 
 def http_status(url, timeout=20):
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 astral-site-verify"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = resp.read()
-            return resp.status, body
-    except urllib.error.HTTPError as e:
+    last = None
+    for attempt in range(4):
         try:
-            return e.code, e.read()
-        except Exception:
-            return e.code, b""
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = resp.read()
+                return resp.status, body
+        except urllib.error.HTTPError as e:
+            try:
+                return e.code, e.read()
+            except Exception:
+                return e.code, b""
+        except (urllib.error.URLError, TimeoutError, ConnectionError, OSError) as e:
+            last = e
+            if attempt < 3:
+                time.sleep(1.5 * (attempt + 1))
+    raise last
 
 
 def verify_live_legacy(site, expected_sha=None):

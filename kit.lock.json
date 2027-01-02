@@ -12,10 +12,10 @@
     "templates/layout-article.html": "cf0e89786d3a10fbae98229a18cc522c4dfef9495db45c033774d1f16105de1c",
     "templates/layout-portal.html": "764465be83c2296c73f77fcb6a204e7a6bbeb666bf64d4daa042ac94602d6880",
     "templates/layout-site.html": "63fe4114d7f4c8f2cb85f4bffa410c432ed5389c464ee06c6955ea80b4137908",
-    "tools/site.py": "b45dfcd6f95a942c751e73bfa1563491a61606e50e226daaf505ba1f8fb9fd9d"
+    "tools/site.py": "b03cf5f7cb7dd02ed39e6fa2e959b1e108fb424c1e2e909aed87fd6d4c9d0cfb"
   },
-  "kit_version": "1.0.0",
-  "pair_hash": "c775df8f570d2f65fbeb258ee6effe362de56eeedd6ea0947fd31d12193f96a9",
+  "kit_version": "1.0.1",
+  "pair_hash": "1a092aa70731ee891ec6817c249a893da8a133b905ebcc75b8b345602c0f399e",
   "profile": "full",
   "source": "D:\\Axon\\Profane\\Agent\\Tools\\site-kit"
 }
