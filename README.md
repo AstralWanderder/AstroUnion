@@ -7,6 +7,13 @@
 - 远程站持续发布与更新；对外只发布作者确认的内容，内部开发笔记/待转制/未确认内容不公开。
 - 条款、品牌与联系方式以 `site.json` 与作者确认的基线为准（legislator 术语；禁用「独角兽」说法；禁爱发电/ETH/sponsor 区块）。
 
+## 术语（本站使用）
+- **基座**：两站共用的母本库（`Tools/site-kit`），本站不改；由母本 `sync` 下发。
+- **构建链**：`tools/site.py` + 布局模板 + 门禁 + 发布管道；本站不新增，按母本固定。
+- **作业规程**：`build → check → ship → verify-live → revert` 的固定步骤；发版与回滚都走这份规程。
+- **站点档案**：母本 `targets/<ID>.json`（站点登记）+ 本站 `site.json`（页面、导航、色板、资源白名单）；本站的一份档案。
+- **标识层**：本站色板、文章专属 css/js、保留 SVG、站点名与文案；只在本站装载（AR 的文章资源与 AU 的 3 个保留 SVG 分别见上文）。
+
 ## 内容在哪改
 - `content/<key>.zh.html` / `content/<key>.en.html`：main 内部 HTML（无 html/head/body/script/link/meta/title/style 标签，无 data-zh/data-en 属性；id 集合须中英一致）。`content/` 共 13 个文件：6 个双语页 + 404（单语，noindex）。
 - `site.json`：7 个页（404 + portal-home + alliance + codex + verses + skills + roadmap，均 `layout-portal`）、nav、footer（含 `iastralwanderer@qq.com`、GitHub Issues 链接、`封闭开发中` 徽章）、reserved_assets、forbidden 规则。
